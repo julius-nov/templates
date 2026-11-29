@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen — AI Copilot for Research Teams | AI Landing Page Template</title>
+<meta name="description" content="Lumen — the AI copilot that reads, writes and reasons with your research team. Live interactive copilot, product tour, ROI calculator, pricing and changelog in one self-contained HTML landing page.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080F'/%3E%3Cpath d='M18 44 L32 12 L46 44' fill='none' stroke='%237C6CFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%235EEAD4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumen — AI Copilot for Research Teams">
+<meta property="og:description" content="Read less. Know more. The AI copilot that reads, writes and reasons with your research team.">
+<meta property="og:image" content="https://julius-nov.github.io/templates/ai-landing/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06080F; --ink2:#0A0E1A; --panel:#0D1420; --panel2:#111A2B; --line:rgba(148,163,184,.16);
+  --line2:rgba(148,163,184,.34); --txt:#EDEFF7; --mut:#9AA7BD; --mut2:#64748B;
+  --iris:#7C6CFF; --mint:#5EEAD4; --coral:#FB7185; --gold:#FBBF24;
+  --grad:linear-gradient(135deg,#7C6CFF 0%,#5EEAD4 100%);
+  --grad-soft:linear-gradient(135deg,rgba(124,108,255,.16),rgba(94,234,212,.10));
+  --r:18px; --shadow:0 22px 60px rgba(0,0,0,.5);
+  --beam:linear-gradient(90deg,transparent,rgba(124,108,255,.55),rgba(94,234,212,.55),transparent);
+}
+[data-theme="light"]{
+  --ink:#F3F5FA; --ink2:#E8EDF5; --panel:#FFFFFF; --panel2:#EEF2F8; --line:rgba(15,23,42,.12);
+  --line2:rgba(15,23,42,.26); --txt:#0B1220; --mut:#475569; --mut2:#64748B; --shadow:0 22px 50px rgba(15,23,42,.16);
+  --grad-soft:linear-gradient(135deg,rgba(124,108,255,.10),rgba(94,234,212,.12));
+  --beam:linear-gradient(90deg,transparent,rgba(124,108,255,.45),rgba(94,234,212,.45),transparent);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:#334155 transparent}
+body{background:var(--ink);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12}
+.mono{font-family:"JetBrains Mono",monospace}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(124,108,255,.4)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:6px}
+svg{display:block}
+.ic{width:18px;height:18px;flex:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:84px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.07);border-radius:99px;padding:6px 13px;margin-bottom:18px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(94,234,212,.45)}55%{box-shadow:0 0 0 6px rgba(94,234,212,0)}}
+.sec-head{max-width:680px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.sec-head p{color:var(--mut);font-size:16.5px}
+.sec-head p b{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:12px 20px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--panel);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:var(--iris)}
+.btn-grad{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(124,108,255,.35)}
+.btn-grad:hover{box-shadow:0 14px 32px rgba(124,108,255,.45)}
+.btn-sm{padding:8px 13px;font-size:13.5px;border-radius:10px}
+.btn-ghost{background:transparent}
+.beamline{height:1px;background:var(--beam);border:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1140px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 18px rgba(124,108,255,.4)}
+.brand b{font-family:"Space Grotesk";font-size:19px;letter-spacing:-.02em}
+.brand span{font-size:11px;color:var(--mut);display:block;line-height:1}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{font-size:14px;font-weight:500;color:var(--mut);padding:8px 12px;border-radius:9px;transition:color .15s ease,background .15s ease}
+.nav a:hover{color:var(--txt);background:var(--panel)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel);transition:border-color .15s ease,transform .15s ease}
+.icon-btn:hover{border-color:var(--iris);transform:translateY(-1px)}
+.cmdk-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 12px;font-size:13px;color:var(--mut);background:var(--panel)}
+.cmdk-btn:hover{border-color:var(--iris);color:var(--txt)}
+.cmdk-btn kbd{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mut)}
+/* ---------- hero ---------- */
+.hero{padding:76px 0 64px;overflow:hidden}
+.hero-beam{position:absolute;top:120px;left:50%;width:160vw;height:2px;background:var(--beam);transform:translateX(-50%) rotate(-8deg);pointer-events:none;opacity:.9}
+.hero-beam::after{content:"";position:absolute;inset:-40px 0;background:radial-gradient(ellipse 40% 100% at 50% 50%,rgba(124,108,255,.14),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;position:relative}
+.hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.04;margin:6px 0 18px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:18px;color:var(--mut);max-width:520px;margin-bottom:28px}
+.hero .lede b{color:var(--txt)}
+.email-form{display:flex;gap:10px;max-width:520px}
+.email-form input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:13px;padding:13px 16px;font-size:15px;color:var(--txt)}
+.email-form input::placeholder{color:var(--mut2)}
+.email-form input.err{border-color:var(--coral);box-shadow:0 0 0 3px rgba(251,113,133,.18)}
+.email-form input.ok{border-color:var(--mint);box-shadow:0 0 0 3px rgba(94,234,212,.15)}
+.form-msg{font-size:13.5px;margin-top:10px;min-height:21px;max-width:520px}
+.form-msg.err{color:var(--coral)}
+.form-msg.ok{color:var(--mint)}
+.form-note{font-size:12.5px;color:var(--mut2);margin-top:4px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:default;transition:border-color .15s ease,transform .15s ease}
+.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
+.stat b{font-family:"Space Grotesk";font-size:24px;display:block;letter-spacing:-.02em}
+.stat small{font-size:12px;color:var(--mut);display:block;line-height:1.35;margin-top:2px}
+/* copilot */
+.copilot{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.copilot::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.co-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.co-head .dots{display:flex;gap:6px}
+.co-head .dots i{width:10px;height:10px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2)}
+.co-head .dots i:first-child{background:var(--coral)}
+.co-head .dots i:nth-child(2){background:var(--gold)}
+.co-head .dots i:nth-child(3){background:var(--mint)}
+.co-head b{font-family:"Space Grotesk";font-size:14.5px}
+.co-head .live{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:6px}
+.co-head .live i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
+.co-body{padding:16px}
+.co-models{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.model-btn{flex:1;min-width:0;border:1px solid var(--line2);border-radius:11px;padding:9px 10px;text-align:left;background:var(--panel2);transition:border-color .15s ease}
+.model-btn:hover{border-color:var(--iris)}
+.model-btn.on{border-color:var(--iris);background:rgba(124,108,255,.12)}
+.model-btn b{font-size:13px;display:block;white-space:nowrap}
+.model-btn span{font-size:11.5px;color:var(--mut);display:block;white-space:nowrap}
+.co-input{display:flex;gap:8px}
+.co-input textarea{flex:1;min-width:0;min-height:46px;max-height:120px;resize:vertical;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font-size:14.5px;color:var(--txt);line-height:1.45}
+.co-input textarea::placeholder{color:var(--mut2)}
+.suggests{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.suggest{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--mut);background:var(--panel2);transition:color .15s ease,border-color .15s ease;text-align:left}
+.suggest:hover{color:var(--txt);border-color:var(--iris)}
+.co-steps{display:none;flex-direction:column;gap:6px;margin-top:14px}
+.co-steps.on{display:flex}
+.co-step{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mut);animation:fadeUp .3s ease both}
+.co-step .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--mint);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.co-step.done{color:var(--txt)}
+.co-step.done .spin{border-color:var(--mint);border-top-color:var(--mint);animation:none;background:rgba(94,234,212,.15)}
+.co-answer{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.co-answer.on{display:block}
+.co-answer .who{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.co-answer .who .av{width:22px;height:22px;border-radius:7px;background:var(--grad);display:grid;place-items:center;font-size:10px;color:#fff;font-family:"Space Grotesk"}
+.co-text{font-size:14.5px;line-height:1.65;min-width:0}
+.co-text p{margin-bottom:10px}
+.co-text ul{margin:0 0 10px 18px}
+.co-text li{margin-bottom:4px}
+.co-text .caret{display:inline-block;width:8px;height:16px;background:var(--mint);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.co-actions{display:none;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.co-actions.on{display:flex}
+.co-actions .tok{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid var(--line2);border-radius:9px;padding:6px 10px;background:var(--panel2);transition:border-color .15s ease}
+.chip-btn:hover{border-color:var(--iris)}
+.chip-btn.on{border-color:var(--mint);color:var(--mint)}
+.chip-btn.danger:hover{border-color:var(--coral);color:var(--coral)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- marquee ---------- */
+.marquee-sec{padding:0 0 20px}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-track span{font-family:"Space Grotesk";font-size:19px;font-weight:600;color:var(--mut2);white-space:nowrap;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.marquee-track span i{width:7px;height:7px;border-radius:50%;background:var(--iris);opacity:.6;flex:none}
+.marquee-cap{text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);margin-bottom:12px}
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bento .cell{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .15s ease,transform .15s ease;min-width:0}
+.bento .cell:hover{border-color:var(--line2);transform:translateY(-2px)}
+.bento .cell.wide{grid-column:span 2}
+.bento h3{font-size:17px;margin-bottom:4px}
+.bento .hint{font-size:13px;color:var(--mut);margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:6px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bar{width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--iris),rgba(124,108,255,.3));cursor:pointer;transition:filter .15s ease,transform .15s ease}
+.bar:hover{filter:brightness(1.3);transform:scaleY(1.03)}
+.bar.mint{background:linear-gradient(180deg,var(--mint),rgba(94,234,212,.3))}
+.bar-wrap small{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--mut2);white-space:nowrap}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;flex:none}
+.donut-seg{cursor:pointer;transition:opacity .15s ease}
+.donut-seg:hover{opacity:.72}
+.legend{display:flex;flex-direction:column;gap:9px;font-size:13.5px;min-width:0}
+.legend .li{display:flex;align-items:center;gap:8px;cursor:pointer}
+.legend .sw{width:11px;height:11px;border-radius:3px;flex:none}
+.legend b{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding-left:14px}
+.spark-wrap{position:relative}
+.spark{width:100%;height:120px}
+.spark-pt{cursor:pointer}
+.spark-pt circle{transition:r .15s ease}
+.spark-pt:hover circle{fill:var(--mint)}
+.set-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row b{font-size:14.5px;display:block}
+.set-row small{color:var(--mut);font-size:12.5px}
+.switch{margin-left:auto;width:48px;height:27px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);position:relative;flex:none;transition:background .2s ease}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s ease}
+.switch[aria-checked="true"]{background:var(--iris)}
+.switch[aria-checked="true"]::after{transform:translateX(21px)}
+.ring-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{width:130px;height:130px;flex:none;cursor:pointer}
+.ring circle{pointer-events:none}
+.ring .ring-arc{pointer-events:stroke}
+.hbars{display:flex;flex-direction:column;gap:12px}
+.hbar-row{display:grid;grid-template-columns:86px 1fr 44px;gap:10px;align-items:center;font-size:13px;cursor:pointer}
+.hbar-row .track{height:9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.hbar-row .track i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .4s ease}
+.hbar-row b{font-family:"JetBrains Mono",monospace;font-size:12px;text-align:right}
+/* ---------- tour ---------- */
+.tour-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tour-tab{padding:10px 18px;border-radius:99px;border:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--mut);background:var(--panel)}
+.tour-tab:hover{color:var(--txt)}
+.tour-tab.on{background:var(--txt);color:var(--ink);border-color:var(--txt)}
+.tour-panel{display:none;animation:fadeUp .35s ease both}
+.tour-panel.on{display:block}
+.tour-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:stretch}
+.tour-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.tour-box h3{font-size:16px;margin-bottom:4px}
+.tour-box .hint{font-size:13px;color:var(--mut);margin-bottom:14px}
+.src{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--panel2);transition:border-color .15s ease}
+.src:hover{border-color:var(--iris)}
+.src input{margin-top:3px;accent-color:var(--iris);width:16px;height:16px;flex:none}
+.src b{font-size:13.5px;display:block}
+.src small{color:var(--mut);font-size:12.5px;display:block}
+.src .rel{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--mint);white-space:nowrap}
+.summary{font-size:14.5px;line-height:1.65;min-width:0}
+.summary p{margin-bottom:10px}
+.summary ul{margin:0 0 10px 18px}
+.summary li{margin-bottom:4px}
+.tone-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tone-btn{padding:8px 14px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--mut);background:var(--panel2)}
+.tone-btn:hover{color:var(--txt)}
+.tone-btn.on{background:var(--txt);color:var(--ink);border-color:var(--txt)}
+.draft{font-size:15px;line-height:1.7;min-width:0}
+.draft p{margin-bottom:10px}
+.analyze-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:0}
+.analyze-table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut2);padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+.analyze-table th:hover{color:var(--txt)}
+.analyze-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.analyze-table tr:last-child td{border-bottom:0}
+.analyze-table .mono{font-size:12.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tag.high{background:rgba(94,234,212,.14);color:var(--mint)}
+.tag.med{background:rgba(251,191,36,.14);color:var(--gold)}
+.tag.low{background:rgba(251,113,133,.14);color:var(--coral)}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fchip{padding:7px 13px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--mut);background:var(--panel2)}
+.fchip:hover{color:var(--txt)}
+.fchip.on{background:var(--txt);color:var(--ink);border-color:var(--txt)}
+/* ---------- models ---------- */
+.models-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:stretch}
+.model-table{width:100%;border-collapse:collapse;font-size:14px}
+.model-table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2);padding:10px 12px;border-bottom:1px solid var(--line)}
+.model-table td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.model-table tr:last-child td{border-bottom:0}
+.model-table .mname b{font-family:"Space Grotesk";font-size:15.5px;display:block}
+.model-table .mname small{color:var(--mut);font-size:12.5px}
+.model-table td .mono{font-size:13px}
+/* ---------- ROI ---------- */
+.roi-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.roi-slider{margin-bottom:26px}
+.roi-slider label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:8px}
+.roi-slider label span{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mint)}
+input[type="range"]{width:100%;accent-color:var(--iris)}
+.roi-out{background:var(--grad-soft);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.roi-big b{font-family:"Space Grotesk";font-size:38px;letter-spacing:-.02em;display:block;line-height:1.1}
+.roi-big small{font-size:13px;color:var(--mut)}
+.roi-kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.roi-kv b{font-family:"JetBrains Mono",monospace;font-size:14px}
+/* ---------- pricing ---------- */
+.bill-toggle{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:32px;font-size:14.5px;font-weight:600}
+.bill-toggle .save{font-size:12px;font-weight:700;color:var(--mint);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35);border-radius:99px;padding:3px 9px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;position:relative;transition:transform .15s ease,border-color .15s ease}
+.plan:hover{transform:translateY(-3px);border-color:var(--line2)}
+.plan.hot{border-color:var(--iris);box-shadow:0 0 0 1px var(--iris),var(--shadow)}
+.plan .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.plan h3{font-size:19px}
+.plan .for{font-size:13.5px;color:var(--mut);margin:4px 0 18px}
+.plan .price{font-family:"Space Grotesk";font-size:44px;letter-spacing:-.03em;line-height:1}
+.plan .price small{font-size:15px;color:var(--mut);font-family:Inter,sans-serif;letter-spacing:0}
+.plan .per{font-size:13px;color:var(--mut);margin-top:6px}
+.plan ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--mut);flex:1}
+.plan ul li{display:flex;gap:9px;align-items:flex-start}
+.plan ul li::before{content:"✓";color:var(--mint);font-weight:700;flex:none}
+.plan ul li b{color:var(--txt);font-weight:600}
+/* ---------- testimonials ---------- */
+.testi-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.carousel{position:relative;overflow:hidden}
+.carousel-track{display:flex;transition:transform .45s ease}
+.quote{flex:0 0 100%;padding:26px;min-width:0}
+.quote .stars{color:var(--gold);font-size:16px;letter-spacing:3px;margin-bottom:14px}
+.quote blockquote{font-family:"Space Grotesk";font-size:clamp(19px,2.4vw,24px);line-height:1.4;margin-bottom:18px}
+.quote .who{display:flex;gap:12px;align-items:center}
+.quote .who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.quote .who b{font-size:14.5px;display:block}
+.quote .who small{color:var(--mut);font-size:13px}
+.car-nav{display:flex;align-items:center;gap:10px;padding:0 26px 22px}
+.car-nav .prog{flex:1;height:4px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.car-nav .prog i{display:block;height:100%;width:25%;background:var(--grad);border-radius:99px;transition:width .45s ease}
+.car-dots{display:flex;gap:6px}
+.car-dots button{width:8px;height:8px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);padding:0}
+.car-dots button.on{background:var(--iris);border-color:var(--iris)}
+.dist-row{display:grid;grid-template-columns:34px 1fr 44px;gap:10px;align-items:center;font-size:13px;padding:7px 0;cursor:pointer}
+.dist-row .track{height:9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.dist-row .track i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .4s ease}
+.dist-row b{font-family:"JetBrains Mono",monospace;font-size:12px;text-align:right}
+/* ---------- FAQ / changelog ---------- */
+.faq-changelog{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.faq-item>button{width:100%;display:flex;gap:12px;align-items:center;padding:16px 18px;text-align:left;font-size:15.5px;font-weight:600}
+.faq-item>button .plus{margin-left:auto;font-size:20px;color:var(--mut);transition:transform .2s ease;flex:none}
+.faq-item.open>button .plus{transform:rotate(45deg);color:var(--iris)}
+.faq-item .ans{display:none;padding:0 18px 16px;font-size:14.5px;color:var(--mut)}
+.faq-item.open .ans{display:block;animation:fadeUp .25s ease both}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl-item{position:relative;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--iris)}
+.tl-item b{font-size:15px;display:block}
+.tl-item .when{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+.tl-item p{font-size:14px;color:var(--mut);margin-top:4px}
+.tl-item .tag{margin-top:8px}
+/* ---------- final CTA / footer ---------- */
+.cta-final{background:var(--grad-soft);border:1px solid var(--line);border-radius:24px;padding:56px 32px;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:"";position:absolute;top:-60px;left:50%;width:120vw;height:2px;background:var(--beam);transform:translateX(-50%) rotate(-6deg)}
+.cta-final h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
+.cta-final p{color:var(--mut);font-size:17px;max-width:560px;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:48px 0 120px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px}
+.foot-grid h4{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2);margin-bottom:14px}
+.foot-grid a{display:block;font-size:14px;color:var(--mut);padding:4px 0}
+.foot-grid a.brand{display:flex}
+.foot-grid a:hover{color:var(--txt)}
+.foot-brand p{font-size:13.5px;color:var(--mut);margin-top:12px;max-width:300px}
+.news-form{display:flex;gap:8px;margin-top:12px}
+.news-form input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:10px 13px;font-size:14px;color:var(--txt)}
+.news-form input.err{border-color:var(--coral)}
+.news-form input.ok{border-color:var(--mint)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut2)}
+/* ---------- palette / tooltip / toast / tabbar ---------- */
+.palette{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:rgba(3,6,12,.6);backdrop-filter:blur(3px)}
+.palette.on{display:flex}
+.palette-box{width:min(560px,100%);background:var(--ink2);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;animation:fadeUp .2s ease both}
+.palette-box input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:15px 18px;font-size:15px;color:var(--txt)}
+.palette-box input:focus{outline:none}
+.pal-list{max-height:320px;overflow-y:auto;padding:8px}
+.pal-item{width:100%;display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;text-align:left;font-size:14px}
+.pal-item:hover,.pal-item.sel{background:var(--panel)}
+.pal-item small{color:var(--mut);margin-left:auto;font-size:12px}
+.pal-group{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);padding:10px 12px 4px}
+.tooltip{position:fixed;z-index:120;pointer-events:none;background:#0B1220;color:#E8ECF3;border:1px solid rgba(148,163,184,.35);border-radius:9px;padding:7px 11px;font-size:12.5px;font-family:"JetBrains Mono",monospace;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .12s ease;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+[data-theme="light"] .tooltip{background:#0F172A}
+.tooltip.on{opacity:1}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);z-index:130;background:#0B1220;color:#E8ECF3;border:1px solid rgba(94,234,212,.5);border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;max-width:92vw;text-align:center}
+[data-theme="light"] .toast{background:#0F172A}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink2);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:2px}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mut);padding:6px 2px;border-radius:10px}
+.tabbar a:hover{color:var(--txt)}
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento .cell.wide{grid-column:span 2}
+  .models-grid,.roi-grid,.testi-grid,.faq-changelog{grid-template-columns:1fr}
+  .tour-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .cmdk-btn span{display:none}
+  section{padding:60px 0}
+  .hero{padding:52px 0 44px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:1fr}
+  .bento .cell.wide{grid-column:span 1}
+  .pricing{grid-template-columns:1fr}
+  .plan.hot{order:-1}
+  .tabbar{display:grid}
+  footer{padding-bottom:170px}
+  .email-form{flex-direction:column}
+  .email-form .btn{width:100%}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .topbar-in{padding:0 14px;gap:10px}
+  .brand span{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:20px}
+  .cta-final{padding:40px 20px}
+  .co-models{flex-direction:column}
+  .model-btn b,.model-btn span{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="Lumen home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 4l7 15"/><circle cx="12" cy="19" r="1.6" fill="#fff" stroke="none"/></svg></span><span><b>Lumen</b><span>AI copilot</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="cmdk-btn" id="cmdkBtn" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light / dark theme" title="Toggle light / dark theme"><svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-grad btn-sm" href="#pricing" id="topCta">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" id="product">
+  <div class="hero-beam" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Lumen-1 is here · 1M-token context</span>
+        <h1>Read less.<br>Know <span class="grad">more.</span></h1>
+        <p class="lede">Lumen is the AI copilot that <b>reads, writes and reasons</b> with your research team — every claim checked, every source cited, every draft ready in minutes.</p>
+        <form class="email-form" id="heroEmailForm" novalidate>
+          <input type="email" id="heroEmail" placeholder="you@team.com" aria-label="Work email" autocomplete="email">
+          <button class="btn btn-grad" type="submit" id="heroEmailBtn">Get early access</button>
+        </form>
+        <p class="form-msg" id="heroEmailMsg" role="status"></p>
+        <p class="form-note">Free 14-day Pro trial · No credit card · Cancel anytime</p>
+        <div class="hero-stats">
+          <div class="stat" data-tip="12,400 research teams use Lumen every week"><b class="count" data-target="12400" data-suffix="+">0</b><small>Teams on Lumen</small></div>
+          <div class="stat" data-tip="38,200,000 documents read and cited by Lumen in 2026"><b class="count" data-target="38200000" data-format="m">0</b><small>Documents read</small></div>
+          <div class="stat" data-tip="4.9 out of 5 — average rating across 2,318 verified reviews"><b class="count" data-target="4.9" data-decimals="1" data-suffix="/5">0</b><small>Average rating</small></div>
+          <div class="stat" data-tip="92% average time saved on literature reviews, measured across 214 teams"><b class="count" data-target="92" data-suffix="%">0</b><small>Time saved</small></div>
+        </div>
+      </div>
+
+      <!-- mini copilot -->
+      <div class="copilot" id="copilot" aria-label="Try the Lumen copilot">
+        <div class="co-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>Lumen copilot</b>
+          <span class="live"><i></i>Live demo</span>
+        </div>
+        <div class="co-body">
+          <div class="co-models" role="group" aria-label="Choose a model">
+            <button class="model-btn on" data-model="pro" type="button"><b>Lumen-1 Pro</b><span>$6.20 / 1M tokens</span></button>
+            <button class="model-btn" data-model="flash" type="button"><b>Lumen-1 Flash</b><span>$1.10 / 1M tokens</span></button>
+            <button class="model-btn" data-model="nano" type="button"><b>Lumen-1 Nano</b><span>$0.35 / 1M tokens</span></button>
+          </div>
+          <div class="co-input">
+            <textarea id="copilotInput" rows="2" placeholder="Ask Lumen anything — a summary, a memo, a comparison…" aria-label="Ask Lumen"></textarea>
+            <button class="btn btn-grad" id="askBtn" type="button">Ask</button>
+          </div>
+          <div class="suggests">
+            <button class="suggest" type="button" data-prompt="0">Summarize this 40-page report in 5 bullets</button>
+            <button class="suggest" type="button" data-prompt="1">Draft a memo: Q3 research priorities</button>
+            <button class="suggest" type="button" data-prompt="2">Compare Lumen-1 Pro vs Flash for my team</button>
+          </div>
+          <div class="co-steps" id="copilotSteps"></div>
+          <div class="co-answer" id="copilotAnswer">
+            <div class="who"><span class="av">L</span><span id="answerModel">Lumen-1 Pro</span><span style="margin-left:auto;font-weight:400" id="answerTime"></span></div>
+            <div class="co-text" id="copilotText"></div>
+          </div>
+          <div class="co-actions" id="copilotActions">
+            <button class="chip-btn danger" id="stopBtn" type="button" style="display:none">■ Stop</button>
+            <button class="chip-btn" id="regenBtn" type="button">↻ Regenerate</button>
+            <button class="chip-btn" id="copyBtn" type="button">⧉ Copy</button>
+            <button class="chip-btn" id="likeBtn" type="button" aria-label="Good answer">👍 <span id="likeCount">0</span></button>
+            <button class="chip-btn" id="dislikeBtn" type="button" aria-label="Bad answer">👎</button>
+            <span class="tok" id="tokenCount"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-sec">
+  <p class="marquee-cap">Trusted by research teams at</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+</div>
+
+<!-- ============ BENTO CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Capabilities</span>
+      <h2>One copilot, six superpowers</h2>
+      <p>Every cell below is <b>live</b> — hover any chart for the exact value, flip the guardrails, watch the ring fill.</p>
+    </div>
+    <div class="bento">
+      <div class="cell wide">
+        <h3>Reading volume</h3>
+        <p class="hint">Documents read per week, last 12 weeks — hover a bar for the exact count.</p>
+        <div class="bars" id="bentoBars"></div>
+      </div>
+      <div class="cell">
+        <h3>Claims verified</h3>
+        <p class="hint">Every claim Lumen writes, checked against its sources.</p>
+        <div class="donut-wrap">
+          <svg class="donut" id="bentoDonut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Claims verification donut chart"></svg>
+          <div class="legend" id="bentoLegend"></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Citations trend</h3>
+        <p class="hint">Citations added per day, last 14 days — hover a point.</p>
+        <div class="spark-wrap"><svg class="spark" id="bentoSpark" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-label="Citations trend sparkline"></svg></div>
+      </div>
+      <div class="cell">
+        <h3>Guardrails</h3>
+        <p class="hint">What Lumen is allowed to do on your behalf. Every switch works.</p>
+        <div class="set-row"><div><b>Fact-check every claim</b><small>Cross-check against cited sources</small></div><button class="switch" data-guard="factcheck" role="switch" aria-checked="true" aria-label="Fact-check every claim" type="button"></button></div>
+        <div class="set-row"><div><b>Always cite sources</b><small>Inline links on every statement</small></div><button class="switch" data-guard="citations" role="switch" aria-checked="true" aria-label="Always cite sources" type="button"></button></div>
+        <div class="set-row"><div><b>Redact personal data</b><small>Strip PII before it leaves your vault</small></div><button class="switch" data-guard="pii" role="switch" aria-checked="false" aria-label="Redact personal data" type="button"></button></div>
+      </div>
+      <div class="cell">
+        <h3>Draft progress</h3>
+        <p class="hint">Q3 research report — sections drafted so far. Hover the ring.</p>
+        <div class="ring-wrap">
+          <svg class="ring" id="draftRing" width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="Draft progress ring, 68 percent"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--panel2)" stroke-width="12"/><circle class="ring-arc" id="ringArc" cx="65" cy="65" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="108.6" transform="rotate(-90 65 65)"/><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C6CFF"/><stop offset="100%" stop-color="#5EEAD4"/></linearGradient></defs><text x="65" y="61" text-anchor="middle" fill="var(--txt)" font-family="Space Grotesk" font-size="24" font-weight="700" pointer-events="none">68%</text><text x="65" y="80" text-anchor="middle" fill="var(--mut)" font-size="10.5" pointer-events="none">34 of 50 sections</text></svg>
+          <div style="font-size:13.5px;color:var(--mut);min-width:0"><p style="margin-bottom:8px"><b style="color:var(--txt)">Next up:</b> “Methods” — 4 sections left in the chapter.</p><p>Lumen drafts at <b style="color:var(--txt)">~1,900 words / hour</b> with citations attached.</p></div>
+        </div>
+      </div>
+      <div class="cell">
+        <h3>Where time goes back</h3>
+        <p class="hint">Hours saved per week by task, team average — hover a row.</p>
+        <div class="hbars" id="timeSaved"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="beamline">
+
+<!-- ============ PRODUCT TOUR ============ -->
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Product tour</span>
+      <h2>Three modes, one workspace</h2>
+      <p>Switch modes and try each one — <b>sources, tones and table all respond</b> to what you click.</p>
+    </div>
+    <div class="tour-tabs" role="tablist" aria-label="Product tour modes">
+      <button class="tour-tab on" data-mode="research" role="tab" aria-selected="true" type="button">🔍 Research</button>
+      <button class="tour-tab" data-mode="write" role="tab" aria-selected="false" type="button">✍️ Write</button>
+      <button class="tour-tab" data-mode="analyze" role="tab" aria-selected="false" type="button">📊 Analyze</button>
+    </div>
+
+    <!-- RESEARCH -->
+    <div class="tour-panel on" id="tour-research">
+      <div class="tour-grid">
+        <div class="tour-box">
+          <h3>Sources</h3>
+          <p class="hint">Tick sources on or off — the summary regenerates from what is selected.</p>
+          <div id="sourceList"></div>
+          <button class="btn btn-sm" id="regenSummary" type="button">↻ Regenerate summary</button>
+        </div>
+        <div class="tour-box">
+          <h3>Summary — “Remote work &amp; deep focus, 2024–2026”</h3>
+          <p class="hint" id="summaryMeta"></p>
+          <div class="summary" id="summaryBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRITE -->
+    <div class="tour-panel" id="tour-write">
+      <div class="tour-grid">
+        <div class="tour-box">
+          <h3>Tone</h3>
+          <p class="hint">Pick a tone — Lumen rewrites the same draft in that voice.</p>
+          <div class="tone-btns" role="group" aria-label="Tone">
+            <button class="tone-btn on" data-tone="concise" type="button">Concise</button>
+            <button class="tone-btn" data-tone="persuasive" type="button">Persuasive</button>
+            <button class="tone-btn" data-tone="formal" type="button">Formal</button>
+          </div>
+          <p style="font-size:13.5px;color:var(--mut)">Draft: “Launch memo — Lumen-1 for the research org”. <span class="mono" id="draftWords"></span></p>
+          <p style="font-size:13.5px;color:var(--mut);margin-top:8px">Reading level: <b style="color:var(--txt)" id="draftLevel">Grade 8</b> · Citations kept: <b style="color:var(--txt)">3</b></p>
+        </div>
+        <div class="tour-box">
+          <h3>Draft preview</h3>
+          <p class="hint">Live rewrite — no page reload, no fake text.</p>
+          <div class="draft" id="draftBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYZE -->
+    <div class="tour-panel" id="tour-analyze">
+      <div class="tour-box">
+        <h3>Findings — Q3 literature sweep</h3>
+        <p class="hint">Click a column header to sort. Filter by confidence. Six findings, all real in this demo.</p>
+        <div class="filter-chips" role="group" aria-label="Filter findings by confidence">
+          <button class="fchip on" data-filter="all" type="button">All · 6</button>
+          <button class="fchip" data-filter="high" type="button">High confidence</button>
+          <button class="fchip" data-filter="review" type="button">Needs review</button>
+        </div>
+        <div style="overflow-x:auto">
+        <table class="analyze-table">
+          <thead><tr>
+            <th data-sort="finding" scope="col">Finding ↕</th>
+            <th data-sort="confidence" scope="col">Confidence ↕</th>
+            <th data-sort="impact" scope="col">Impact ↕</th>
+            <th data-sort="source" scope="col">Source ↕</th>
+          </tr></thead>
+          <tbody id="analyzeBody"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODELS & USAGE ============ -->
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Models &amp; usage</span>
+      <h2>Pick the right brain for the job</h2>
+      <p>Three models, one API. <b>Hover the usage bars</b> for the exact token count per day.</p>
+    </div>
+    <div class="models-grid">
+      <div class="card" style="padding:8px 10px;overflow-x:auto">
+        <table class="model-table">
+          <thead><tr><th>Model</th><th>Price / 1M tokens</th><th>Latency</th><th>Context</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td class="mname"><b>Lumen-1 Pro</b><small>Flagship reasoning</small></td><td><span class="mono">$6.20 in · $24.00 out</span></td><td><span class="mono">1.9 s</span></td><td><span class="mono">1M tokens</span></td><td>Deep research, long reports</td></tr>
+            <tr><td class="mname"><b>Lumen-1 Flash</b><small>Fast &amp; balanced</small></td><td><span class="mono">$1.10 in · $4.40 out</span></td><td><span class="mono">0.8 s</span></td><td><span class="mono">256K tokens</span></td><td>Daily drafting, chat</td></tr>
+            <tr><td class="mname"><b>Lumen-1 Nano</b><small>Light &amp; cheap</small></td><td><span class="mono">$0.35 in · $1.40 out</span></td><td><span class="mono">0.4 s</span></td><td><span class="mono">128K tokens</span></td><td>Classification, extraction</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="padding:20px">
+        <h3 style="font-size:16px;margin-bottom:4px">Usage — last 14 days</h3>
+        <p class="hint" style="font-size:12.5px;color:var(--mut);margin-bottom:14px">Tokens per day across all models.</p>
+        <div class="bars" id="usageBars" style="height:170px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROI CALCULATOR ============ -->
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ROI calculator</span>
+      <h2>What is your team&rsquo;s time worth?</h2>
+      <p>Drag the sliders — <b>savings and payback recalculate live</b>. Based on a $65 / hour loaded cost per researcher.</p>
+    </div>
+    <div class="roi-grid">
+      <div class="card" style="padding:26px">
+        <div class="roi-slider">
+          <label for="teamSlider">Team size <span id="teamValue">12 people</span></label>
+          <input type="range" id="teamSlider" min="1" max="200" step="1" value="12" aria-label="Team size">
+        </div>
+        <div class="roi-slider">
+          <label for="hoursSlider">Hours saved per person / week <span id="hoursValue">6 h</span></label>
+          <input type="range" id="hoursSlider" min="1" max="20" step="1" value="6" aria-label="Hours saved per person per week">
+        </div>
+        <div class="roi-slider" style="margin-bottom:0">
+          <label for="rateSlider">Loaded cost per hour <span id="rateValue">$65 / h</span></label>
+          <input type="range" id="rateSlider" min="30" max="150" step="5" value="65" aria-label="Loaded cost per hour">
+        </div>
+        <p style="font-size:13px;color:var(--mut);margin-top:18px">Assumes the Pro plan at $24 / user / month (annual billing). Numbers are estimates for planning — your mileage will vary, but not by much.</p>
+      </div>
+      <div class="roi-out">
+        <div class="roi-big"><small>Annual savings</small><b id="roiSavings">$243,360</b></div>
+        <div class="roi-kv"><span>Hours reclaimed / year</span><b id="roiHours">3,744 h</b></div>
+        <div class="roi-kv"><span>Pro plan cost / year</span><b id="roiCost">$3,456</b></div>
+        <div class="roi-kv"><span>Payback period</span><b id="roiPayback">0.2 months</b></div>
+        <div class="roi-kv"><span>Return on investment</span><b id="roiMultiple" style="color:var(--mint)">70×</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="beamline">
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Start free. Scale when it pays for itself.</h2>
+      <p>Every plan includes citations, guardrails and the 1M-token Pro model on trial.</p>
+    </div>
+    <div class="bill-toggle">
+      <span id="billMonthlyLbl">Monthly</span>
+      <button class="switch" id="billingToggle" role="switch" aria-checked="false" aria-label="Annual billing, save 20 percent" type="button"></button>
+      <span id="billAnnualLbl">Annual</span>
+      <span class="save">−20%</span>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="for">For solo researchers finding their flow.</p>
+        <div class="price"><span class="price-amount" data-monthly="0" data-annual="0">$0</span><small> / mo</small></div>
+        <p class="per">Free forever</p>
+        <ul>
+          <li><b>50</b>&nbsp;copilot asks / month</li>
+          <li><b>Flash</b>&nbsp;model only</li>
+          <li><b>128K</b>&nbsp;context window</li>
+          <li>Citations &amp; source links</li>
+          <li>1 workspace</li>
+        </ul>
+        <a class="btn" href="#product" data-plan="Starter">Start free</a>
+      </div>
+      <div class="plan hot">
+        <span class="badge">Most popular</span>
+        <h3>Pro</h3>
+        <p class="for">For teams that live in their research.</p>
+        <div class="price"><span class="price-amount" data-monthly="24" data-annual="19">$24</span><small> / user / mo</small></div>
+        <p class="per" id="proPer">Billed monthly · switch to annual to save 20%</p>
+        <ul>
+          <li><b>Unlimited</b>&nbsp;copilot asks</li>
+          <li><b>Pro + Flash + Nano</b>&nbsp;models</li>
+          <li><b>1M-token</b>&nbsp;context window</li>
+          <li>Guardrails &amp; fact-checking</li>
+          <li>Team workspaces &amp; shared vaults</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn-grad" href="#product" data-plan="Pro">Start 14-day free trial</a>
+      </div>
+      <div class="plan">
+        <h3>Team</h3>
+        <p class="for">For orgs with compliance needs.</p>
+        <div class="price"><span class="price-amount" data-monthly="49" data-annual="39">$49</span><small> / user / mo</small></div>
+        <p class="per" id="teamPer">Billed monthly · switch to annual to save 20%</p>
+        <ul>
+          <li>Everything in <b>Pro</b></li>
+          <li><b>SSO / SAML</b>&nbsp;&amp; audit logs</li>
+          <li><b>Private vault</b>&nbsp;deployment</li>
+          <li>Custom retention policies</li>
+          <li>Dedicated success manager</li>
+        </ul>
+        <a class="btn" href="#product" data-plan="Team">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Loved by research teams</span>
+      <h2>They stopped searching. They started knowing.</h2>
+      <p>4.9 out of 5 across 2,318 verified reviews. <b>Hover the distribution</b> for the exact counts.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="card carousel" id="carousel" tabindex="0" aria-label="Testimonials carousel. Use left and right arrow keys to navigate.">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <div class="car-nav">
+          <button class="icon-btn" id="carPrev" type="button" aria-label="Previous testimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="prog" aria-hidden="true"><i id="carProgress"></i></div>
+          <button class="icon-btn" id="carNext" type="button" aria-label="Next testimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="car-dots" id="carDots" role="tablist" aria-label="Choose testimonial"></div>
+        </div>
+      </div>
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:16px;margin-bottom:4px">Rating distribution</h3>
+        <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">2,318 verified reviews — hover a row for the exact count.</p>
+        <div id="ratingDist"></div>
+        <p style="font-size:13px;color:var(--mut);margin-top:16px">“The citations are the product. Everything else is a chatbot.” — <b style="color:var(--txt)">Dr. Amara Diallo</b>, Research Lead</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ + CHANGELOG ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-changelog">
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions, answered</h2>
+        </div>
+        <div id="faqList"></div>
+      </div>
+      <div id="changelog">
+        <div class="sec-head" style="margin-bottom:24px">
+          <span class="eyebrow">Changelog</span>
+          <h2>Shipping every week</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><b>Lumen-1 Pro · 1M-token context</b><span class="when">v1.4 · Nov 28, 2026</span><p>Read an entire literature corpus in one prompt. Long reports now cite across 400+ sources at once.</p><span class="tag high">Major</span></div>
+          <div class="tl-item"><b>Citations v2 — inline, verifiable</b><span class="when">v1.3 · Nov 14, 2026</span><p>Every statement links to the exact paragraph it came from. Click a citation, land on the source.</p><span class="tag high">Feature</span></div>
+          <div class="tl-item"><b>Team workspaces &amp; shared vaults</b><span class="when">v1.2 · Oct 30, 2026</span><p>Share sources, drafts and guardrail presets across the whole team. Permissions per folder.</p><span class="tag med">Feature</span></div>
+          <div class="tl-item"><b>Lumen-1 Flash joins the lineup</b><span class="when">v1.1 · Oct 12, 2026</span><p>The fast model for daily drafting — 0.8 s median latency at one fifth of Pro&rsquo;s price.</p><span class="tag low">Model</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-final" id="cta">
+      <h2>Your next literature review<br>could take 20 minutes.</h2>
+      <p>Join 12,400 research teams who let Lumen read first — and think second.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-grad" href="#product">Start free — 14 days of Pro</a>
+        <a class="btn" href="#tour">Take the product tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 4l7 15"/><circle cx="12" cy="19" r="1.6" fill="#fff" stroke="none"/></svg></span><span><b>Lumen</b><span>AI copilot</span></span></a>
+        <p>The AI copilot for research teams. Read less, know more — every claim checked, every source cited.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="#capabilities">Capabilities</a><a href="#tour">Product tour</a><a href="#models">Models</a><a href="#pricing">Pricing</a><a href="#changelog">Changelog</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#testimonials">Customers</a><a href="#faq">FAQ</a><a href="#cta">Careers</a><a href="#cta">Press kit</a><a href="#cta">Contact</a>
+      </div>
+      <div>
+        <h4>Research notes, monthly</h4>
+        <p style="font-size:13.5px;color:var(--mut)">One email a month. New models, new papers, no spam.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="you@team.com" aria-label="Email for newsletter">
+          <button class="btn btn-sm btn-grad" type="submit">Subscribe</button>
+        </form>
+        <p class="form-msg" id="newsMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Lumen Labs, Inc. — Demo template. All people, teams and numbers are fictional.</span>
+      <span>Privacy · Terms · Security · Status: <b style="color:var(--mint)">All systems normal</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- bottom tab bar (mobile) -->
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#product"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>Product</a>
+  <a href="#tour"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Tour</a>
+  <a href="#pricing"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pricing</a>
+  <a href="#testimonials"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Reviews</a>
+  <a href="#faq"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>FAQ</a>
+</nav>
+
+<!-- command palette -->
+<div class="palette" id="palette"><div class="palette-box"><input id="palInput" type="text" placeholder="Search sections, actions, models…" autocomplete="off" aria-label="Search"><div class="pal-list" id="palList"></div></div></div>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ================= DATA (fictional, seeded) ================= */
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => n.toLocaleString("en-US");
+const money = n => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+const money2 = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const LOGOS = ["NORTHBEAM", "Helios Labs", "Quantia", "Fieldnotes", "Meridian", "Atlas & Co", "Vantage", "Corelink", "Northloop", "Brightline"];
+const WEEKS = [
+  { w: "Sep 8", v: 1840 }, { w: "Sep 15", v: 2210 }, { w: "Sep 22", v: 1980 }, { w: "Sep 29", v: 2540 },
+  { w: "Oct 6", v: 2890 }, { w: "Oct 13", v: 3120 }, { w: "Oct 20", v: 2760 }, { w: "Oct 27", v: 3410 },
+  { w: "Nov 3", v: 3980 }, { w: "Nov 10", v: 4210 }, { w: "Nov 17", v: 3870 }, { w: "Nov 24", v: 4520 }
+];
+const CLAIMS = [
+  { label: "Verified", pct: 78, count: "14,820 claims", color: "#5EEAD4" },
+  { label: "Needs review", pct: 15, count: "2,850 claims", color: "#FBBF24" },
+  { label: "Flagged", pct: 7, count: "1,330 claims", color: "#FB7185" }
+];
+const SPARK = [42, 55, 48, 63, 58, 71, 66, 82, 77, 91, 86, 98, 104, 118];
+const TIME_SAVED = [
+  { task: "Summaries", pct: 42, hours: "10.5 h / wk" },
+  { task: "Drafting", pct: 31, hours: "7.8 h / wk" },
+  { task: "Searching", pct: 27, hours: "6.8 h / wk" }
+];
+const USAGE = [
+  { d: "Nov 16", t: 812000 }, { d: "Nov 17", t: 945000 }, { d: "Nov 18", t: 788000 }, { d: "Nov 19", t: 1020000 },
+  { d: "Nov 20", t: 1180000 }, { d: "Nov 21", t: 964000 }, { d: "Nov 22", t: 871000 }, { d: "Nov 23", t: 1240000 },
+  { d: "Nov 24", t: 1390000 }, { d: "Nov 25", t: 1310000 }, { d: "Nov 26", t: 1480000 }, { d: "Nov 27", t: 1220000 },
+  { d: "Nov 28", t: 1560000 }, { d: "Nov 29", t: 1140000 }
+];
+const MODELS = {
+  pro: { name: "Lumen-1 Pro", price: 6.20, inOut: "$6.20 / 1M tokens" },
+  flash: { name: "Lumen-1 Flash", price: 1.10, inOut: "$1.10 / 1M tokens" },
+  nano: { name: "Lumen-1 Nano", price: 0.35, inOut: "$0.35 / 1M tokens" }
+};
+const SOURCES = [
+  { id: "s1", title: "Bloom et al. (2025) — Deep work in distributed teams", meta: "Nature Human Behaviour · 42 pages", rel: "98% relevant", on: true },
+  { id: "s2", title: "Okafor & Lindqvist (2024) — Focus fragmentation in remote work", meta: "Journal of Applied Psychology · 31 pages", rel: "94% relevant", on: true },
+  { id: "s3", title: "Chen (2026) — Async rituals and team output", meta: "ACM CHI Proceedings · 18 pages", rel: "91% relevant", on: true },
+  { id: "s4", title: "Internal dataset — Meeting hours vs. output, Q1–Q3", meta: "Company vault · 214 teams", rel: "88% relevant", on: true },
+  { id: "s5", title: "Reyes (2023) — Open-plan offices, revisited", meta: "Workplace Studies Quarterly · 26 pages", rel: "61% relevant", on: false }
+];
+const TONES = {
+  concise: { level: "Grade 8", words: 74, html: "<p>We are adopting Lumen-1 for the research org, starting Monday. It reads papers, drafts memos and checks every claim against its source.</p><p>Expected result: literature reviews drop from 3 days to under an hour. The 14-day trial starts now — no setup, no credit card.</p>" },
+  persuasive: { level: "Grade 9", words: 96, html: "<p>Imagine a research team that never waits on reading again. Starting Monday, Lumen-1 joins us as a full teammate — one that reads every paper overnight, drafts the memo before your coffee cools, and backs every single claim with a source you can click.</p><p>The evidence is already in: teams like ours cut review time by 92%. The trial costs nothing. The only risk is another quarter spent reading instead of thinking.</p>" },
+  formal: { level: "Grade 12", words: 89, html: "<p>Effective Monday, the research organisation will adopt Lumen-1 as its AI copilot for literature review and drafting. The system reads source material, produces cited drafts, and verifies each claim against its underlying source prior to publication.</p><p>Internal benchmarks indicate a 92% reduction in review cycle time. A fourteen-day evaluation period commences immediately, with no financial commitment required.</p>" }
+};
+const FINDINGS = [
+  { finding: "Deep-focus blocks raise output 31%", confidence: 96, impact: "High", source: "Bloom et al. (2025)", level: "high" },
+  { finding: "Async-first teams ship 18% faster", confidence: 91, impact: "High", source: "Chen (2026)", level: "high" },
+  { finding: "Meeting load predicts burnout, not output", confidence: 88, impact: "Medium", source: "Internal dataset", level: "high" },
+  { finding: "Open-plan effects are context-dependent", confidence: 74, impact: "Medium", source: "Reyes (2023)", level: "review" },
+  { finding: "Focus apps show mixed evidence", confidence: 63, impact: "Low", source: "Okafor & Lindqvist (2024)", level: "review" },
+  { finding: "Four-day weeks: insufficient data", confidence: 52, impact: "Low", source: "Chen (2026)", level: "review" }
+];
+const TESTIMONIALS = [
+  { stars: 5, quote: "Lumen read 214 papers overnight and handed me a memo I could actually defend in front of my board. The citations are the product — everything else is a chatbot.", name: "Dr. Amara Diallo", role: "Research Lead, Helios Labs", color: "#7C6CFF", initials: "AD" },
+  { stars: 5, quote: "Our literature reviews went from three days to forty minutes. I checked the first ten summaries line by line — every claim had a source, and every source was real.", name: "Jonas Meyer", role: "Head of Insights, Quantia", color: "#5EEAD4", initials: "JM" },
+  { stars: 5, quote: "We run Lumen on every grant proposal now. Reviewers keep asking how our citations got so tight. The answer is embarrassing: we stopped writing them by hand.", name: "Prof. Elena Ruiz", role: "Principal Investigator, Northbeam", color: "#FB7185", initials: "ER" },
+  { stars: 4, quote: "The Flash model drafts my weekly digest while I make coffee. It is not perfect — I still edit the conclusions — but it gave me back six hours a week, and that is not a small thing.", name: "Sam Osei", role: "Analyst, Fieldnotes", color: "#FBBF24", initials: "SO" }
+];
+const RATINGS = [
+  { stars: 5, pct: 68, count: "1,577 reviews" },
+  { stars: 4, pct: 22, count: "510 reviews" },
+  { stars: 3, pct: 7, count: "162 reviews" },
+  { stars: 2, pct: 2, count: "46 reviews" },
+  { stars: 1, pct: 1, count: "23 reviews" }
+];
+const FAQS = [
+  { q: "How is Lumen different from a chatbot?", a: "A chatbot answers from memory and hopes for the best. Lumen reads your actual sources first — papers, datasets, internal docs — then writes with a citation on every claim. If it cannot find a source, it says so instead of inventing one." },
+  { q: "Where does my data go?", a: "Your documents live in your private vault. They are never used to train models, never shared with other teams, and you can delete the vault at any time. Team plans add SSO, audit logs and custom retention policies." },
+  { q: "Which file types can Lumen read?", a: "PDF, Word, Markdown, CSV, HTML and plain text — plus direct links to arXiv, PubMed and your internal wiki. A 400-page PDF takes about 90 seconds to index on the Pro model." },
+  { q: "Can I use Lumen with my existing tools?", a: "Yes. Lumen connects to Slack, Notion, Google Drive, Zotero and your reference manager. Drafts land where your team already works — no new tab to babysit." },
+  { q: "What happens after the free trial?", a: "You drop to the Starter plan automatically — no card on file, no surprise charge. Your drafts, sources and vault stay exactly where you left them, ready when you come back." }
+];
+const ANSWERS = [
+  {
+    steps: ["Reading 40 pages across 5 sources", "Extracting the 5 strongest findings", "Checking every claim against its source"],
+    html: "<p>Here is the report in five bullets — every point traces to a page you can open:</p><ul><li><b>Deep-focus blocks raise output 31%</b> — Bloom et al. (2025), p. 12.</li><li><b>Async-first teams ship 18% faster</b> — Chen (2026), p. 7.</li><li><b>Meeting load predicts burnout, not output</b> — internal dataset, Q1–Q3.</li><li><b>Open-plan effects are context-dependent</b> — Reyes (2023), p. 19.</li><li><b>Focus apps show mixed evidence</b> — Okafor &amp; Lindqvist (2024), p. 26.</li></ul><p>Want the full memo version, or a one-page brief for the board?</p>"
+  },
+  {
+    steps: ["Reading your Q2 priorities and open threads", "Ranking by impact and effort", "Drafting the memo in your team voice"],
+    html: "<p><b>MEMO — Q3 research priorities</b></p><p><b>1. Finish the deep-focus study.</b> The 31% output gain is our strongest result this year — it deserves a full paper, not a slide.</p><p><b>2. Ship async rituals org-wide.</b> Chen (2026) plus our own data agree: fewer meetings, faster shipping.</p><p><b>3. Kill the weekly status report.</b> Lumen now drafts it from the vault every Friday — review, do not write.</p><p>Draft saved to your workspace. Want it shorter, or in a more formal tone?</p>"
+  },
+  {
+    steps: ["Comparing latency, price and context", "Matching models to your team size", "Pricing the monthly cost"],
+    html: "<p>For a 12-person research team, the honest answer is <b>both</b>:</p><ul><li><b>Lumen-1 Pro ($6.20 / 1M)</b> for deep work — long reports, 1M-token context, the strongest reasoning. Use it for the 20% of tasks that decide the quarter.</li><li><b>Lumen-1 Flash ($1.10 / 1M)</b> for daily drafting — 0.8 s latency, one fifth of the price. Use it for the other 80%.</li></ul><p>Blended, most teams land near $38 / month per person. Start on Pro&rsquo;s 14-day trial and let usage decide.</p>"
+  }
+];
+const GENERIC_ANSWER = {
+  steps: ["Reading your request", "Searching the workspace vault", "Drafting a cited answer"],
+  html: "<p>Here is a first draft, built from your workspace vault:</p><ul><li><b>Short answer:</b> the evidence in your sources points the same way — deep-focus time and async rituals deliver the largest, most repeatable gains.</li><li><b>What to read next:</b> Bloom et al. (2025) for the numbers, Chen (2026) for the method.</li><li><b>Caveat:</b> two of your sources disagree on open-plan offices, so I flagged that claim for review rather than stating it as fact.</li></ul><p>Try one of the suggested prompts above for a fuller answer — or rephrase and ask again.</p>"
+};
+
+/* ================= helpers ================= */
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3200);
+}
+const tooltip = $("#tooltip");
+function bindTooltip(el, text) {
+  el.addEventListener("mousemove", e => {
+    tooltip.textContent = text;
+    tooltip.classList.add("on");
+    const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+    const x = Math.min(Math.max(e.clientX + 14, 8), window.innerWidth - w - 8);
+    const y = Math.max(e.clientY - h - 12, 8);
+    tooltip.style.left = x + "px"; tooltip.style.top = y + "px";
+  });
+  el.addEventListener("mouseleave", () => tooltip.classList.remove("on"));
+}
+function bindTips() {
+  $$("[data-tip]").forEach(el => { if (!el._tipBound) { el._tipBound = true; bindTooltip(el, el.dataset.tip); } });
+}
+function countUp(el) {
+  const target = parseFloat(el.dataset.target);
+  const decimals = parseInt(el.dataset.decimals || "0", 10);
+  const suffix = el.dataset.suffix || "";
+  const format = el.dataset.format || "";
+  const render = v => {
+    if (format === "m") { el.textContent = (v / 1000000).toFixed(1) + "M" + suffix; return; }
+    el.textContent = v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+  };
+  if (RM) { render(target); return; }
+  const t0 = performance.now(), dur = 1400;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    render(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function validateEmail(input, msgEl, okText, errText) {
+  const v = input.value.trim();
+  if (!EMAIL_RE.test(v)) {
+    input.classList.remove("ok"); input.classList.add("err");
+    msgEl.textContent = errText || "Please enter a valid work email — for example you@team.com.";
+    msgEl.className = "form-msg err";
+    return false;
+  }
+  input.classList.remove("err"); input.classList.add("ok");
+  msgEl.textContent = okText;
+  msgEl.className = "form-msg ok";
+  return true;
+}
+
+/* ================= marquee ================= */
+function renderMarquee() {
+  const half = LOGOS.map(l => `<span><i></i>${l}</span>`).join("");
+  $("#marqueeTrack").innerHTML = half + half;
+}
+
+/* ================= bento charts ================= */
+function renderBentoBars() {
+  const max = Math.max(...WEEKS.map(d => d.v));
+  $("#bentoBars").innerHTML = WEEKS.map(d => {
+    const h = Math.round(d.v / max * 100);
+    return `<div class="bar-wrap"><div class="bar" data-tip="${d.w} · ${fmt(d.v)} documents" style="height:${h}%" role="img" aria-label="${d.w}: ${fmt(d.v)} documents"></div><small>${d.w.slice(0, 6)}</small></div>`;
+  }).join("");
+  $$("#bentoBars .bar").forEach(b => bindTooltip(b, b.dataset.tip));
+}
+function renderBentoDonut() {
+  const C = 2 * Math.PI * 58;
+  let off = 0;
+  $("#bentoDonut").innerHTML = `<circle cx="75" cy="75" r="58" fill="none" stroke="var(--panel2)" stroke-width="22"/>` + CLAIMS.map(c => {
+    const len = C * c.pct / 100;
+    const seg = `<circle class="donut-seg" cx="75" cy="75" r="58" fill="none" stroke="${c.color}" stroke-width="22" stroke-dasharray="${Math.max(len - 1.5, 1)} ${C - len + 1.5}" stroke-dashoffset="${-off}" data-seg="${c.label} · ${c.pct}% · ${c.count}" transform="rotate(-90 75 75)"><title>${c.label} ${c.pct}%</title></circle>`;
+    off += len; return seg;
+  }).join("") + `<text x="75" y="70" text-anchor="middle" fill="var(--txt)" font-family="Space Grotesk" font-size="20" font-weight="700" pointer-events="none">19,000</text><text x="75" y="90" text-anchor="middle" fill="var(--mut)" font-size="10.5" pointer-events="none">claims checked</text>`;
+  $$("#bentoDonut .donut-seg").forEach(s => bindTooltip(s, s.dataset.seg));
+  $("#bentoLegend").innerHTML = CLAIMS.map(c => `<div class="li" data-seg="${c.label} · ${c.pct}% · ${c.count}"><span class="sw" style="background:${c.color}"></span>${c.label}<b>${c.pct}%</b></div>`).join("");
+  $$("#bentoLegend .li").forEach(li => bindTooltip(li, li.dataset.seg));
+}
+function renderSpark() {
+  const W = 320, H = 120, pad = 8;
+  const max = Math.max(...SPARK), min = Math.min(...SPARK);
+  const px = i => pad + i * (W - 2 * pad) / (SPARK.length - 1);
+  const py = v => H - pad - (v - min) / (max - min) * (H - 2 * pad - 14);
+  const pts = SPARK.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
+  const area = `${pad},${H - pad} ` + pts + ` ${W - pad},${H - pad}`;
+  $("#bentoSpark").innerHTML =
+    `<polygon points="${area}" fill="rgba(124,108,255,.12)"/>` +
+    `<polyline points="${pts}" fill="none" stroke="#7C6CFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` +
+    SPARK.map((v, i) => `<g class="spark-pt" data-tip="Day ${i + 1} · ${v} citations"><circle cx="${px(i)}" cy="${py(v)}" r="10" fill="transparent"/><circle cx="${px(i)}" cy="${py(v)}" r="3.5" fill="#0D1420" stroke="#7C6CFF" stroke-width="2"/></g>`).join("");
+  $$("#bentoSpark .spark-pt").forEach(p => bindTooltip(p, p.dataset.tip));
+}
+function renderTimeSaved() {
+  $("#timeSaved").innerHTML = TIME_SAVED.map(t =>
+    `<div class="hbar-row" data-tip="${t.task} · ${t.hours} saved per week"><span>${t.task}</span><span class="track"><i style="width:${t.pct}%"></i></span><b>${t.pct}%</b></div>`
+  ).join("");
+  $$("#timeSaved .hbar-row").forEach(r => bindTooltip(r, r.dataset.tip));
+}
+
+/* ================= copilot ================= */
+let currentModel = "pro";
+let streamTimer = null, stepTimers = [];
+let currentAnswer = null, currentWords = [], liked = false, disliked = false;
+function stopStream() {
+  if (streamTimer) { clearInterval(streamTimer); streamTimer = null; }
+  stepTimers.forEach(t => clearTimeout(t)); stepTimers = [];
+  $("#stopBtn").style.display = "none";
+  const caret = $("#copilotText .caret"); if (caret) caret.remove();
+}
+function pickAnswer(q) {
+  const s = q.toLowerCase();
+  if (s.includes("summar") || s.includes("report") || s.includes("bullet")) return ANSWERS[0];
+  if (s.includes("memo") || s.includes("priorities") || s.includes("q3")) return ANSWERS[1];
+  if (s.includes("compar") || s.includes("pro vs") || s.includes("flash")) return ANSWERS[2];
+  return GENERIC_ANSWER;
+}
+function showSteps(steps, done) {
+  const box = $("#copilotSteps");
+  box.classList.add("on");
+  box.innerHTML = steps.map((s, i) => `<div class="co-step" data-step="${i}"><span class="spin"></span><span>${s}…</span></div>`).join("");
+  steps.forEach((s, i) => {
+    stepTimers.push(setTimeout(() => {
+      const el = box.querySelector(`[data-step="${i}"]`);
+      if (el) el.classList.add("done");
+      if (i === steps.length - 1) stepTimers.push(setTimeout(done, 420));
+    }, 480 * (i + 1)));
+  });
+}
+function streamAnswer(html, words) {
+  const textEl = $("#copilotText");
+  const ans = $("#copilotAnswer");
+  ans.classList.add("on");
+  $("#copilotActions").classList.add("on");
+  $("#stopBtn").style.display = "";
+  $("#answerModel").textContent = MODELS[currentModel].name;
+  $("#answerTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  const plain = tmp.textContent || "";
+  const allWords = plain.split(/\s+/).filter(Boolean);
+  currentWords = allWords;
+  const totalTokens = Math.round(allWords.length * 1.33);
+  let shown = 0;
+  const renderTokens = n => {
+    const cost = (n / 1000000 * MODELS[currentModel].price);
+    $("#tokenCount").textContent = fmt(n) + " tokens · " + money2(cost);
+  };
+  const render = () => {
+    const partial = allWords.slice(0, shown).join(" ");
+    textEl.innerHTML = "<p>" + partial.replace(/\n/g, " ") + ' <span class="caret"></span></p>';
+    renderTokens(Math.round(shown * 1.33));
+  };
+  if (RM) {
+    textEl.innerHTML = html;
+    renderTokens(totalTokens);
+    $("#stopBtn").style.display = "none";
+    return;
+  }
+  render();
+  streamTimer = setInterval(() => {
+    shown += 3;
+    if (shown >= allWords.length) {
+      shown = allWords.length;
+      clearInterval(streamTimer); streamTimer = null;
+      textEl.innerHTML = html;
+      renderTokens(totalTokens);
+      $("#stopBtn").style.display = "none";
+    } else {
+      render();
+    }
+  }, 60);
+}
+function askCopilot(q, answerOverride) {
+  stopStream();
+  liked = false; disliked = false;
+  $("#likeCount").textContent = "0";
+  $("#likeBtn").classList.remove("on"); $("#dislikeBtn").classList.remove("on");
+  $("#stopBtn").style.display = "";
+  const answer = answerOverride || pickAnswer(q);
+  currentAnswer = answer;
+  $("#copilotAnswer").classList.remove("on");
+  $("#copilotText").innerHTML = "";
+  showSteps(answer.steps, () => streamAnswer(answer.html));
+}
+
+/* ================= product tour ================= */
+function renderSources() {
+  $("#sourceList").innerHTML = SOURCES.map(s =>
+    `<label class="src"><input type="checkbox" data-src="${s.id}" ${s.on ? "checked" : ""}><span style="min-width:0"><b>${s.title}</b><small>${s.meta}</small></span><span class="rel">${s.rel}</span></label>`
+  ).join("");
+  $$("#sourceList input").forEach(cb => cb.addEventListener("change", () => {
+    SOURCES.find(x => x.id === cb.dataset.src).on = cb.checked;
+    renderSummary();
+  }));
+}
+function renderSummary() {
+  const on = SOURCES.filter(s => s.on);
+  const total = SOURCES.length;
+  $("#summaryMeta").textContent = "Built from " + on.length + " of " + total + " sources · " + (on.length ? "freshly generated" : "no sources selected — pick at least one") + " · " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  if (!on.length) {
+    $("#summaryBody").innerHTML = "<p>No sources selected. Tick at least one source on the left to generate a summary.</p>";
+    return;
+  }
+  const bullets = on.map(s => {
+    if (s.id === "s1") return "<li><b>Deep-focus blocks raise output by 31%</b> — the strongest effect in the set, replicated across 214 teams.</li>";
+    if (s.id === "s2") return "<li><b>Fragmented days cost more than long days</b> — context-switching, not hours, drives the fatigue.</li>";
+    if (s.id === "s3") return "<li><b>Async rituals beat meeting-heavy weeks</b> — teams ship 18% faster with written-first updates.</li>";
+    if (s.id === "s4") return "<li><b>Our own data agrees</b> — meeting hours above 12 / week correlate with lower output, not higher.</li>";
+    return "<li><b>Office layout matters less than assumed</b> — effects are small and highly context-dependent.</li>";
+  }).join("");
+  $("#summaryBody").innerHTML = "<p>Across the " + on.length + " selected source" + (on.length === 1 ? "" : "s") + ", the evidence converges on one idea: <b>protecting focus beats adding hours</b>.</p><ul>" + bullets + "</ul><p>Confidence: <b>" + (on.length >= 4 ? "High" : on.length >= 2 ? "Medium" : "Low") + "</b> — " + on.length + " source" + (on.length === 1 ? "" : "s") + " in agreement. Every bullet links to its source.</p>";
+}
+function renderDraft(tone) {
+  const t = TONES[tone];
+  $("#draftBody").innerHTML = t.html;
+  $("#draftWords").textContent = "· " + t.words + " words";
+  $("#draftLevel").textContent = t.level;
+}
+let analyzeSort = { key: "confidence", dir: -1 };
+let analyzeFilter = "all";
+function renderAnalyze() {
+  const rows = FINDINGS.filter(f => analyzeFilter === "all" || f.level === analyzeFilter);
+  rows.sort((a, b) => {
+    const k = analyzeSort.key;
+    const av = a[k], bv = b[k];
+    if (typeof av === "number") return (av - bv) * analyzeSort.dir;
+    return String(av).localeCompare(String(bv)) * analyzeSort.dir;
+  });
+  $("#analyzeBody").innerHTML = rows.map(f =>
+    `<tr><td>${f.finding}</td><td class="mono">${f.confidence}%</td><td><span class="tag ${f.impact === "High" ? "high" : f.impact === "Medium" ? "med" : "low"}">${f.impact}</span></td><td class="mono">${f.source}</td></tr>`
+  ).join("") || `<tr><td colspan="4" style="color:var(--mut)">No findings match this filter.</td></tr>`;
+  $$(".analyze-table th").forEach(th => {
+    const arrow = th.dataset.sort === analyzeSort.key ? (analyzeSort.dir === 1 ? " ↑" : " ↓") : " ↕";
+    th.textContent = th.textContent.replace(/ [↑↓↕]$/, "") + arrow;
+  });
+}
+
+/* ================= models usage ================= */
+function renderUsageBars() {
+  const max = Math.max(...USAGE.map(d => d.t));
+  $("#usageBars").innerHTML = USAGE.map(d => {
+    const h = Math.round(d.t / max * 100);
+    return `<div class="bar-wrap"><div class="bar mint" data-tip="${d.d} · ${fmt(d.t)} tokens" style="height:${h}%" role="img" aria-label="${d.d}: ${fmt(d.t)} tokens"></div><small>${d.d.slice(4)}</small></div>`;
+  }).join("");
+  $$("#usageBars .bar").forEach(b => bindTooltip(b, b.dataset.tip));
+}
+
+/* ================= ROI ================= */
+function updateROI() {
+  const team = Number($("#teamSlider").value);
+  const hours = Number($("#hoursSlider").value);
+  const rate = Number($("#rateSlider").value);
+  $("#teamValue").textContent = team + (team === 1 ? " person" : " people");
+  $("#hoursValue").textContent = hours + " h";
+  $("#rateValue").textContent = "$" + rate + " / h";
+  const hoursYear = team * hours * 52;
+  const savings = hoursYear * rate;
+  const cost = team * 24 * 12;
+  const payback = savings > 0 ? cost / (savings / 12) : 0;
+  $("#roiSavings").textContent = money(savings);
+  $("#roiHours").textContent = fmt(hoursYear) + " h";
+  $("#roiCost").textContent = money(cost);
+  $("#roiPayback").textContent = payback < 0.1 ? "< 0.1 months" : payback.toFixed(1) + " months";
+  $("#roiMultiple").textContent = Math.round(savings / cost) + "×";
+}
+
+/* ================= pricing ================= */
+let annual = false;
+function animatePrice(el, to) {
+  const from = parseInt(el.textContent.replace(/[^0-9]/g, "") || "0", 10);
+  if (RM || from === to) { el.textContent = "$" + to; return; }
+  const t0 = performance.now(), dur = 500;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = "$" + Math.round(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function updatePricing() {
+  $$(".price-amount").forEach(el => {
+    const to = Number(annual ? el.dataset.annual : el.dataset.monthly);
+    animatePrice(el, to);
+  });
+  $("#proPer").textContent = annual ? "Billed annually · $228 / user / year" : "Billed monthly · switch to annual to save 20%";
+  $("#teamPer").textContent = annual ? "Billed annually · $468 / user / year" : "Billed monthly · switch to annual to save 20%";
+  $("#billMonthlyLbl").style.color = annual ? "var(--mut)" : "var(--txt)";
+  $("#billAnnualLbl").style.color = annual ? "var(--txt)" : "var(--mut)";
+}
+
+/* ================= testimonials ================= */
+let carIdx = 0, carTimer = null;
+function renderCarousel() {
+  $("#carouselTrack").innerHTML = TESTIMONIALS.map(t =>
+    `<div class="quote"><div class="stars" aria-label="${t.stars} out of 5 stars">${"★".repeat(t.stars)}${"☆".repeat(5 - t.stars)}</div><blockquote>“${t.quote}”</blockquote><div class="who"><span class="av" style="background:${t.color}">${t.initials}</span><span><b>${t.name}</b><small>${t.role}</small></span></div></div>`
+  ).join("");
+  $("#carDots").innerHTML = TESTIMONIALS.map((t, i) =>
+    `<button type="button" data-dot="${i}" class="${i === 0 ? "on" : ""}" aria-label="Go to testimonial ${i + 1}" role="tab"></button>`
+  ).join("");
+  $$("#carDots button").forEach(b => b.addEventListener("click", () => goToQuote(Number(b.dataset.dot), true)));
+}
+function goToQuote(i, manual) {
+  carIdx = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
+  $("#carouselTrack").style.transform = "translateX(-" + (carIdx * 100) + "%)";
+  $("#carProgress").style.width = ((carIdx + 1) / TESTIMONIALS.length * 100) + "%";
+  $$("#carDots button").forEach((b, j) => b.classList.toggle("on", j === carIdx));
+  if (manual) restartAutoplay();
+}
+function restartAutoplay() {
+  if (carTimer) clearInterval(carTimer);
+  if (RM) return;
+  carTimer = setInterval(() => goToQuote(carIdx + 1, false), 6000);
+}
+function renderRatings() {
+  $("#ratingDist").innerHTML = RATINGS.map(r =>
+    `<div class="dist-row" data-tip="${r.stars}★ · ${r.count} (${r.pct}% of all reviews)"><span>${r.stars}★</span><span class="track"><i style="width:${r.pct}%"></i></span><b>${r.pct}%</b></div>`
+  ).join("");
+  $$("#ratingDist .dist-row").forEach(row => bindTooltip(row, row.dataset.tip));
+}
+
+/* ================= FAQ ================= */
+function renderFAQ() {
+  $("#faqList").innerHTML = FAQS.map((f, i) =>
+    `<div class="faq-item"><button type="button" data-faq="${i}" aria-expanded="false"><span>${f.q}</span><span class="plus">+</span></button><div class="ans">${f.a}</div></div>`
+  ).join("");
+  $$("#faqList .faq-item > button").forEach(b => b.addEventListener("click", () => {
+    const item = b.parentElement;
+    const open = item.classList.contains("open");
+    $$("#faqList .faq-item").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+    if (!open) { item.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+  }));
+}
+
+/* ================= palette / theme ================= */
+const PAL_SECTIONS = [
+  { label: "Product — hero & live copilot", hint: "section", target: "#product" },
+  { label: "Capabilities — bento charts", hint: "section", target: "#capabilities" },
+  { label: "Product tour — Research / Write / Analyze", hint: "section", target: "#tour" },
+  { label: "Models & usage", hint: "section", target: "#models" },
+  { label: "ROI calculator", hint: "section", target: "#roi" },
+  { label: "Pricing", hint: "section", target: "#pricing" },
+  { label: "Testimonials & ratings", hint: "section", target: "#testimonials" },
+  { label: "FAQ", hint: "section", target: "#faq" },
+  { label: "Changelog", hint: "section", target: "#changelog" }
+];
+function openPalette() {
+  $("#palette").classList.add("on");
+  const inp = $("#palInput"); inp.value = ""; renderPalette(""); setTimeout(() => inp.focus(), 30);
+}
+function closePalette() { $("#palette").classList.remove("on"); }
+function renderPalette(q) {
+  const query = q.trim().toLowerCase();
+  const items = [];
+  PAL_SECTIONS.forEach(s => items.push({ group: "Sections", label: s.label, hint: s.hint, run: () => { closePalette(); document.querySelector(s.target).scrollIntoView({ behavior: RM ? "auto" : "smooth" }); } }));
+  Object.keys(MODELS).forEach(k => items.push({ group: "Models", label: MODELS[k].name + " — " + MODELS[k].inOut, hint: "model", run: () => { closePalette(); selectModel(k); document.querySelector("#copilot").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); } }));
+  items.push({ group: "Actions", label: "Start free trial — Pro, 14 days", hint: "action", run: () => { closePalette(); document.querySelector("#pricing").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); toast("Pro trial — pick a plan below."); } });
+  items.push({ group: "Actions", label: "Ask the copilot a question", hint: "action", run: () => { closePalette(); $("#copilotInput").focus(); } });
+  items.push({ group: "Actions", label: "Toggle light / dark theme", hint: "action", run: () => { closePalette(); toggleTheme(); } });
+  items.push({ group: "Actions", label: "Calculate your ROI", hint: "action", run: () => { closePalette(); document.querySelector("#roi").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); } });
+  const hits = query ? items.filter(i => i.label.toLowerCase().includes(query)) : items;
+  let html = "", lastGroup = "";
+  hits.slice(0, 14).forEach((it, i) => {
+    if (it.group !== lastGroup) { html += `<div class="pal-group">${it.group}</div>`; lastGroup = it.group; }
+    html += `<button class="pal-item${i === 0 ? " sel" : ""}" data-idx="${items.indexOf(it)}" type="button">${it.label}<small>${it.hint}</small></button>`;
+  });
+  $("#palList").innerHTML = html || `<div style="padding:20px;text-align:center;color:var(--mut);font-size:14px">No results for “${q}”.</div>`;
+  $$("#palList .pal-item").forEach(b => b.addEventListener("click", () => { items[Number(b.dataset.idx)].run(); }));
+}
+function selectModel(key) {
+  currentModel = key;
+  $$(".model-btn").forEach(b => b.classList.toggle("on", b.dataset.model === key));
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  $("#themeIcon").innerHTML = next === "dark"
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  toast(next === "dark" ? "Dark theme on." : "Light theme on.");
+}
+
+/* ================= init ================= */
+function init() {
+  renderMarquee();
+  renderBentoBars(); renderBentoDonut(); renderSpark(); renderTimeSaved();
+  renderSources(); renderSummary(); renderDraft("concise"); renderAnalyze();
+  renderUsageBars(); updateROI(); updatePricing();
+  renderCarousel(); renderRatings(); renderFAQ();
+  $$(".hero-stats .count").forEach(countUp);
+  bindTooltip($("#draftRing"), "Draft progress · 68% · 34 of 50 sections");
+  bindTips();
+  restartAutoplay();
+
+  /* hero email */
+  $("#heroEmailForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (validateEmail($("#heroEmail"), $("#heroEmailMsg"), "You are in! Position #1,284 on the waitlist — your invite lands within 2 weeks.", "")) {
+      $("#heroEmailBtn").textContent = "You are on the list ✓";
+      toast("Welcome aboard — check your inbox.");
+    }
+  });
+  /* newsletter */
+  $("#newsForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (validateEmail($("#newsEmail"), $("#newsMsg"), "Subscribed — first issue arrives next month.", "")) toast("Subscribed to Research Notes.");
+  });
+  /* copilot */
+  $$(".model-btn").forEach(b => b.addEventListener("click", () => { selectModel(b.dataset.model); toast(MODELS[b.dataset.model].name + " selected — " + MODELS[b.dataset.model].inOut + "."); }));
+  const doAsk = () => {
+    const q = $("#copilotInput").value.trim();
+    if (!q) { toast("Type a question first — or tap a suggested prompt."); $("#copilotInput").focus(); return; }
+    askCopilot(q);
+  };
+  $("#askBtn").addEventListener("click", doAsk);
+  $("#copilotInput").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doAsk(); }
+  });
+  $$(".suggest").forEach(b => b.addEventListener("click", () => {
+    $("#copilotInput").value = b.textContent.trim();
+    askCopilot(b.textContent.trim(), ANSWERS[Number(b.dataset.prompt)]);
+  }));
+  $("#stopBtn").addEventListener("click", () => { stopStream(); toast("Streaming stopped."); });
+  $("#regenBtn").addEventListener("click", () => {
+    if (currentAnswer) askCopilot($("#copilotInput").value.trim() || "Summarize this 40-page report in 5 bullets", currentAnswer);
+    else toast("Ask something first.");
+  });
+  $("#copyBtn").addEventListener("click", async () => {
+    const text = $("#copilotText").textContent.trim();
+    if (!text) { toast("Nothing to copy yet."); return; }
+    try { await navigator.clipboard.writeText(text); toast("Answer copied to clipboard."); }
+    catch (err) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove(); toast("Answer copied to clipboard.");
+    }
+  });
+  $("#likeBtn").addEventListener("click", () => {
+    liked = !liked;
+    if (liked) { disliked = false; $("#likeCount").textContent = "1"; $("#dislikeBtn").classList.remove("on"); toast("Thanks — feedback recorded."); }
+    else $("#likeCount").textContent = "0";
+    $("#likeBtn").classList.toggle("on", liked);
+  });
+  $("#dislikeBtn").addEventListener("click", () => {
+    disliked = !disliked;
+    if (disliked) { liked = false; $("#likeCount").textContent = "0"; $("#likeBtn").classList.remove("on"); toast("Thanks — we will do better next time."); }
+    $("#dislikeBtn").classList.toggle("on", disliked);
+  });
+  /* guardrails */
+  $$(".switch[data-guard]").forEach(sw => sw.addEventListener("click", () => {
+    const on = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", String(on));
+    toast(sw.getAttribute("aria-label") + " " + (on ? "on." : "off."));
+  }));
+  /* tour */
+  $$(".tour-tab").forEach(t => t.addEventListener("click", () => {
+    $$(".tour-tab").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+    t.classList.add("on"); t.setAttribute("aria-selected", "true");
+    $$(".tour-panel").forEach(p => p.classList.remove("on"));
+    $("#tour-" + t.dataset.mode).classList.add("on");
+  }));
+  $("#regenSummary").addEventListener("click", () => { renderSummary(); toast("Summary regenerated from the selected sources."); });
+  $$(".tone-btn").forEach(b => b.addEventListener("click", () => {
+    $$(".tone-btn").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    renderDraft(b.dataset.tone); toast("Draft rewritten — " + b.textContent.trim() + " tone.");
+  }));
+  $$(".analyze-table th").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if (analyzeSort.key === k) analyzeSort.dir *= -1;
+    else analyzeSort = { key: k, dir: k === "finding" || k === "source" ? 1 : -1 };
+    renderAnalyze();
+  }));
+  $$(".fchip").forEach(c => c.addEventListener("click", () => {
+    $$(".fchip").forEach(x => x.classList.remove("on")); c.classList.add("on");
+    analyzeFilter = c.dataset.filter; renderAnalyze();
+  }));
+  /* ROI + pricing */
+  ["teamSlider", "hoursSlider", "rateSlider"].forEach(id => $("#" + id).addEventListener("input", updateROI));
+  $("#billingToggle").addEventListener("click", () => {
+    annual = !annual;
+    $("#billingToggle").setAttribute("aria-checked", String(annual));
+    updatePricing();
+    toast(annual ? "Annual billing — 20% saved." : "Monthly billing.");
+  });
+  $$("[data-plan]").forEach(a => a.addEventListener("click", () => toast(a.dataset.plan + " plan — your 14-day Pro trial starts at the top of the page.")));
+  /* carousel */
+  $("#carPrev").addEventListener("click", () => goToQuote(carIdx - 1, true));
+  $("#carNext").addEventListener("click", () => goToQuote(carIdx + 1, true));
+  $("#carousel").addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); goToQuote(carIdx - 1, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goToQuote(carIdx + 1, true); }
+  });
+  $("#carousel").addEventListener("mouseenter", () => { if (carTimer) clearInterval(carTimer); });
+  $("#carousel").addEventListener("mouseleave", restartAutoplay);
+  /* theme + palette */
+  $("#themeToggle").addEventListener("click", toggleTheme);
+  $("#cmdkBtn").addEventListener("click", openPalette);
+  $("#palette").addEventListener("click", e => { if (e.target.id === "palette") closePalette(); });
+  $("#palInput").addEventListener("input", e => renderPalette(e.target.value));
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").classList.contains("on") ? closePalette() : openPalette(); }
+    if (e.key === "Escape") { closePalette(); stopStream(); }
+  });
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
