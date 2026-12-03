@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stayhub — Hotel Operations Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070A0F; --panel:#0D1219; --panel2:#111826; --line:rgba(217,164,65,.16); --line2:rgba(255,255,255,.08);
+  --txt:#F2EDE3; --mut:#9AA4B2; --dim:#6B7686;
+  --brass:#D9A441; --brass2:#F5B544; --teal:#2DD4BF; --rose:#FB7185; --amber:#F59E0B; --violet:#8B5CF6; --sky:#38BDF8;
+  --ok:#34D399; --bg:var(--ink); --card:var(--panel); --hover:rgba(255,255,255,.04);
+  --shadow:0 18px 50px rgba(0,0,0,.45); --r:16px;
+}
+[data-theme="light"]{
+  --ink:#F4EFE6; --panel:#FFFFFF; --panel2:#FBF8F1; --line:rgba(146,96,20,.22); --line2:rgba(15,23,42,.10);
+  --txt:#1B2432; --mut:#5B6675; --dim:#8A94A3;
+  --brass:#9A6B1F; --brass2:#B9822E; --teal:#0F766E; --rose:#BE123C; --amber:#B45309; --violet:#6D28D9; --sky:#0369A1;
+  --ok:#047857; --bg:var(--ink); --card:var(--panel); --hover:rgba(15,23,42,.04);
+  --shadow:0 18px 40px rgba(27,36,50,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:#3a4356 transparent}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[data-theme="dark"] body{background:radial-gradient(1100px 500px at 85% -10%,rgba(217,164,65,.10),transparent 60%),radial-gradient(900px 480px at -10% 0%,rgba(45,212,191,.07),transparent 55%),var(--ink)}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(217,164,65,.18)}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(217,164,65,.35)}
+svg{display:block}
+.ic{width:18px;height:18px;flex:none}
+.ic-sm{width:14px;height:14px;flex:none}
+
+/* ---------- shell ---------- */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px;border-right:1px solid var(--line2);background:rgba(13,18,25,.6);backdrop-filter:blur(8px);z-index:40}
+[data-theme="light"] .sidebar{background:rgba(255,255,255,.75)}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 16px;border-bottom:1px solid var(--line2)}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#F5B544,#B9822E);display:grid;place-items:center;color:#1B1405;font-family:Fraunces,serif;font-weight:700;font-size:19px;box-shadow:0 6px 18px rgba(217,164,65,.35)}
+.brand b{font-family:Fraunces,serif;font-size:19px;letter-spacing:.2px;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.nav{margin-top:16px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-cap{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:12px 10px 5px;font-weight:700}
+.nav-it{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:var(--mut);font-weight:500;text-align:left;width:100%;transition:.15s;position:relative}
+.nav-it:hover{background:var(--hover);color:var(--txt)}
+.nav-it.on{background:rgba(217,164,65,.13);color:var(--brass2)}
+.nav-it.on::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--brass)}
+.nav-it .cnt{margin-left:auto;font-size:11px;background:var(--panel2);border:1px solid var(--line2);padding:1px 7px;border-radius:99px;color:var(--mut)}
+.nav-it.on .cnt{color:var(--brass2);border-color:rgba(217,164,65,.4)}
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line2)}
+.hotel-card{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}
+.hotel-card .av{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2DD4BF,#0F766E);display:grid;place-items:center;font-weight:700;font-size:12px;color:#04211D}
+.hotel-card b{font-size:13px;display:block}
+.hotel-card small{color:var(--mut);font-size:11px}
+.main{flex:1;min-width:0;padding:26px 30px 110px}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:27px;font-weight:600;letter-spacing:-.01em}
+.topbar .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.top-actions{margin-left:auto;display:flex;gap:9px;align-items:center}
+.search-btn{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;color:var(--mut);min-width:210px}
+.search-btn kbd{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px;border:1px solid var(--line2);background:var(--card);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--brass);transform:translateY(-1px)}
+.btn-pri{background:linear-gradient(135deg,#F5B544,#D9A441);color:#1B1405;border-color:transparent;box-shadow:0 8px 22px rgba(217,164,65,.28)}
+.btn-pri:hover{filter:brightness(1.07)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn-danger{border-color:rgba(251,113,133,.4);color:var(--rose)}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
+.icon-btn:hover{border-color:var(--brass)}
+.view{display:none;animation:fadeUp .35s ease both}
+.view.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g32{grid-template-columns:1.9fr 1fr}
+.g23{grid-template-columns:1fr 1.9fr}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:18px;min-width:0}
+.card h3{font-size:16px;font-weight:600}
+.card .cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head p{color:var(--mut);font-size:12.5px;margin-top:3px}
+.kpi{position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.16),transparent 70%)}
+.kpi .lab{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:700;display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:31px;font-weight:700;margin:7px 0 2px;letter-spacing:-.02em}
+.kpi .delta{font-size:12.5px;color:var(--mut)}
+.kpi .delta b{color:var(--ok)}
+.kpi .delta b.down{color:var(--rose)}
+.kpi .spark{position:absolute;right:14px;bottom:12px;opacity:.9}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);white-space:nowrap}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-teal{color:var(--teal);border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08)}
+.p-rose{color:var(--rose);border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.08)}
+.p-amber{color:var(--amber);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
+.p-violet{color:var(--violet);border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.09)}
+.p-brass{color:var(--brass2);border-color:rgba(217,164,65,.4);background:rgba(217,164,65,.09)}
+.p-mut{color:var(--mut)}
+.p-ok{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:7px 13px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:12.5px;color:var(--mut)}
+.tab.on{background:var(--txt);color:var(--bg);border-color:transparent}
+[data-theme="dark"] .tab.on{background:#F2EDE3;color:#070A0F}
+.chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line2);font-size:12px;font-weight:600;color:var(--mut)}
+.chip.on{background:rgba(217,164,65,.14);color:var(--brass2);border-color:rgba(217,164,65,.45)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--txt)}
+td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr{transition:.12s;cursor:pointer}
+tbody tr:hover{background:var(--hover)}
+.tbl-wrap{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.avt{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.row-guest{display:flex;align-items:center;gap:10px;min-width:0}
+.row-guest b{font-size:13.5px;display:block;white-space:nowrap}
+.row-guest small{color:var(--mut);font-size:11.5px;display:block;white-space:nowrap}
+.bar-track{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brass2),var(--brass));transition:width .6s ease}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+/* occupancy bars */
+.occ{display:flex;align-items:flex-end;gap:7px;height:150px;padding-top:8px}
+.occ .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;height:100%;justify-content:flex-end}
+.occ .b{width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--brass2),rgba(217,164,65,.25));cursor:pointer;transition:.15s;min-height:4px}
+.occ .b:hover{filter:brightness(1.25)}
+.occ .b.today{background:linear-gradient(180deg,var(--teal),rgba(45,212,191,.25))}
+.occ .d{font-size:10.5px;color:var(--dim);font-family:"JetBrains Mono",monospace}
+.occ .v{font-size:10.5px;color:var(--mut);font-weight:600}
+/* gauge */
+.gauge-wrap{display:flex;align-items:center;gap:16px}
+.gauge-num{font-size:34px;font-weight:700}
+.gauge-lab{color:var(--mut);font-size:12.5px}
+/* arrivals */
+.arr-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line2)}
+.arr-row:last-child{border-bottom:0}
+.arr-row .meta{min-width:0;flex:1}
+.arr-row .meta b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arr-row .meta small{color:var(--mut);font-size:12px}
+/* rack */
+.rack-wrap{overflow-x:auto}
+.rack{min-width:860px}
+.rack-head,.rack-row{display:grid;grid-template-columns:132px 1fr;gap:0}
+.rack-head{position:sticky;top:0;background:var(--card);z-index:2}
+.rack-days{display:grid;grid-template-columns:repeat(14,1fr);font-size:10.5px;color:var(--dim);font-family:"JetBrains Mono",monospace;text-align:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.rack-days span.today{color:var(--teal);font-weight:700}
+.rack-row{border-bottom:1px solid var(--line2);align-items:stretch}
+.rack-room{padding:9px 8px;font-size:12px;border-right:1px solid var(--line2);display:flex;flex-direction:column;justify-content:center}
+.rack-room b{font-size:12.5px}
+.rack-room small{color:var(--mut);font-size:10.5px}
+.rack-lane{position:relative;height:44px}
+.rack-bar{position:absolute;top:8px;height:28px;border-radius:7px;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden;cursor:pointer;transition:.15s;border:1px solid rgba(255,255,255,.18)}
+.rack-bar:hover{filter:brightness(1.2);transform:translateY(-1px);z-index:3}
+.rb-in{background:linear-gradient(90deg,#0F766E,#2DD4BF)}
+.rb-conf{background:linear-gradient(90deg,#8A6A1F,#D9A441)}
+.rb-pend{background:linear-gradient(90deg,#92400E,#F59E0B)}
+.rb-maint{background:linear-gradient(90deg,#3F3F46,#71717A)}
+.rack-today{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);opacity:.7;z-index:1;pointer-events:none}
+/* housekeeping */
+.hk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hk-floor h4{font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.hk-room{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line2);border-radius:11px;margin-bottom:8px;background:var(--panel2)}
+.hk-room b{font-size:13px}
+.hk-room small{color:var(--mut);font-size:11px;display:block}
+.hk-room select{width:auto;margin-left:auto;padding:5px 8px;font-size:12px;border-radius:8px}
+.st-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.st-clean{background:var(--ok)} .st-dirty{background:var(--rose)} .st-insp{background:var(--amber)} .st-occ{background:var(--teal)} .st-ooo{background:#71717A}
+/* guests */
+.guest-card{display:flex;gap:12px;align-items:flex-start}
+.guest-card .avt{width:44px;height:44px;font-size:14px}
+.tier{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tier-plat{color:var(--violet)} .tier-gold{color:var(--brass2)} .tier-sil{color:var(--sky)} .tier-mem{color:var(--mut)}
+/* heatmap */
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat .cell{aspect-ratio:1.6;border-radius:6px;cursor:pointer;transition:.12s;border:1px solid transparent}
+.heat .cell:hover{border-color:var(--txt);transform:scale(1.06)}
+.heat-lab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);font-family:"JetBrains Mono",monospace;margin-bottom:6px}
+/* drawer / modal / palette / toast / tooltip */
+.overlay{position:fixed;inset:0;background:rgba(3,5,8,.6);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--card);border-left:1px solid var(--line2);z-index:95;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.drawer.open{transform:none}
+.drawer h2{font-size:21px;margin:6px 0 2px}
+.drawer .sub{color:var(--mut);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.kv span{color:var(--mut)} .kv b{text-align:right}
+.modal{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:18px;pointer-events:none}
+.modal .box{background:var(--card);border:1px solid var(--line2);border-radius:18px;width:min(560px,96vw);max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px) scale(.98);transition:.22s}
+.modal.open{pointer-events:auto}
+.modal.open .box{opacity:1;transform:none}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps i{flex:1;height:4px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2)}
+.steps i.on{background:var(--brass)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-lab{font-size:12px;font-weight:600;color:var(--mut);display:block;margin:0 0 5px}
+.f-group{margin-bottom:14px}
+.palette{position:fixed;left:50%;top:16vh;transform:translate(-50%,-8px);width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;z-index:99;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s;overflow:hidden}
+.palette.open{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.palette input{border:0;background:transparent;padding:15px 18px;font-size:15px}
+.palette input:focus{box-shadow:none}
+.pal-list{max-height:300px;overflow-y:auto;border-top:1px solid var(--line2);padding:6px}
+.pal-it{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font-size:13.5px}
+.pal-it.sel,.pal-it:hover{background:var(--hover)}
+.pal-it small{color:var(--mut);margin-left:auto;font-size:11.5px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--txt);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:13.5px;z-index:120;transition:.3s;box-shadow:var(--shadow);opacity:0;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#tip{position:fixed;z-index:130;pointer-events:none;background:var(--txt);color:var(--bg);font-size:12px;font-weight:600;padding:7px 11px;border-radius:9px;box-shadow:var(--shadow);opacity:0;transition:opacity .12s;white-space:nowrap;max-width:92vw}
+#tip small{display:block;font-weight:500;opacity:.75;font-size:11px}
+.tabbar{display:none}
+.empty{padding:34px 16px;text-align:center;color:var(--mut)}
+.empty .big{font-size:34px;margin-bottom:8px}
+.switch{position:relative;width:44px;height:24px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch i{position:absolute;inset:0;background:var(--panel2);border:1px solid var(--line2);border-radius:99px;transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:2.5px;width:17px;height:17px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch input:checked + i{background:rgba(217,164,65,.3);border-color:var(--brass)}
+.switch input:checked + i::after{left:22px;background:var(--brass2)}
+.set-row{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line2)}
+.set-row .meta{flex:1}
+.set-row .meta b{font-size:14px;display:block}
+.set-row .meta small{color:var(--mut);font-size:12.5px}
+.reveal{animation:fadeUp .4s ease both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.g32,.g23{grid-template-columns:1fr}.hk-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .sidebar{display:none}
+  .main{padding:18px 14px 120px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:1px solid var(--line2);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mut);font-weight:600;padding:4px 6px}
+  .tabbar button.on{color:var(--brass2)}
+  .search-btn{min-width:0;flex:1}
+  .search-btn span{display:none}
+}
+@media (max-width:640px){
+  .g4,.g3,.g2,.hk-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .topbar h1{font-size:22px}
+  .kpi .val{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div><b>Stayhub</b><small>Hotel Operations</small></div>
+    </div>
+    <nav class="nav" id="sideNav">
+      <div class="nav-cap">Operations</div>
+      <button class="nav-it on" data-nav="overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+      <button class="nav-it" data-nav="frontdesk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M2 21h20M16 8h4a1 1 0 0 1 1 1v12M6 7h4M6 11h4M6 15h4"/></svg>Front Desk<span class="cnt" id="navArrivals">12</span></button>
+      <button class="nav-it" data-nav="reservations"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Reservations<span class="cnt" id="navRes">18</span></button>
+      <button class="nav-it" data-nav="rack"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18M3 12h18M3 19h18"/><circle cx="8" cy="5" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="19" r="1.6" fill="currentColor"/></svg>Room Rack</button>
+      <button class="nav-it" data-nav="rooms"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/></svg>Rooms &amp; Housekeeping<span class="cnt" id="navDirty">9</span></button>
+      <button class="nav-it" data-nav="guests"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M17.5 15.5c2 .7 3.4 2.3 3.9 4.5"/></svg>Guests</button>
+      <div class="nav-cap">Revenue</div>
+      <button class="nav-it" data-nav="revenue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Revenue</button>
+      <button class="nav-it" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="hotel-card">
+        <div class="av">ML</div>
+        <div style="min-width:0"><b>Maison Lumière</b><small>24 rooms · Paris 8ᵉ · <span class="mono">★ 4.8</span></small></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 4px">
+        <span class="st-dot st-clean" style="box-shadow:0 0 0 3px rgba(52,211,153,.2)"></span>
+        <small style="color:var(--mut);font-size:12px">All systems live · <span class="mono" id="clock">09:41</span></small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="viewTitle">Good morning, Maison Lumière</h1>
+        <div class="sub" id="viewSub">Thursday, December 3, 2026 · 12 arrivals · 9 departures · occupancy 78%</div>
+      </div>
+      <div class="top-actions">
+        <button class="search-btn" id="openPalette"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search guests, rooms…</span><kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+        <button class="btn btn-pri" id="btnNewTop">+ New reservation</button>
+      </div>
+    </div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="view on" id="view-overview">
+      <div class="grid g4" id="kpis" style="margin-bottom:16px">
+        <div class="card kpi"><div class="lab">Occupancy · tonight</div><div class="val num"><span class="count" data-count="78" data-suffix="%">0%</span></div><div class="delta"><b>▲ 6 pts</b> vs last Thursday</div><svg class="spark" id="sparkOcc" width="86" height="30"></svg></div>
+        <div class="card kpi"><div class="lab">ADR · avg daily rate</div><div class="val num">$<span class="count" data-count="186">0</span></div><div class="delta"><b>▲ $12</b> vs last week</div><svg class="spark" id="sparkAdr" width="86" height="30"></svg></div>
+        <div class="card kpi"><div class="lab">RevPAR</div><div class="val num">$<span class="count" data-count="145">0</span></div><div class="delta"><b>▲ 9.1%</b> vs last week</div><svg class="spark" id="sparkRevpar" width="86" height="30"></svg></div>
+        <div class="card kpi"><div class="lab">Revenue · today</div><div class="val num">$<span class="count" data-count="12480" data-comma="1">0</span></div><div class="delta">Rooms $9,840 · F&amp;B $1,920 · Spa $720</div><svg class="spark" id="sparkRev" width="86" height="30"></svg></div>
+      </div>
+
+      <div class="grid g32" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Occupancy</span><h3>Next 14 days</h3><p>Rooms sold per night · hover a bar for the exact figure</p></div>
+          <div class="tabs" id="occRange"><button class="tab on" data-r="14">14 days</button><button class="tab" data-r="7">7 days</button><button class="tab" data-r="30">30 days</button></div></div>
+          <div class="occ" id="occBars"></div>
+          <div class="legend" style="margin-top:12px"><span><i style="background:#D9A441"></i>Occupied</span><span><i style="background:#2DD4BF"></i>Today · Dec 3</span><span><i style="background:rgba(255,255,255,.18)"></i>Projected</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Tonight</span><h3>The house tonight</h3><p>Live snapshot at <span class="mono" id="snapTime">09:41</span></p></div></div>
+          <div class="gauge-wrap">
+            <svg id="tonightGauge" width="132" height="132" viewBox="0 0 132 132"></svg>
+            <div><div class="gauge-num num" id="gaugeVal">78%</div><div class="gauge-lab">occupancy<br><b style="color:var(--txt)" id="gaugeRooms">37 of 48 rooms</b> sold</div></div>
+          </div>
+          <div style="margin-top:16px;display:grid;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--mut)">Arrivals today</span><b class="num" id="statArr">12</b></div>
+            <div class="bar-track"><div class="bar-fill" id="barArr" style="width:60%;background:linear-gradient(90deg,#0F766E,#2DD4BF)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--mut)">Departures today</span><b class="num" id="statDep">9</b></div>
+            <div class="bar-track"><div class="bar-fill" id="barDep" style="width:45%;background:linear-gradient(90deg,#8A6A1F,#D9A441)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--mut)">Rooms ready for check-in</span><b class="num" id="statReady">31 / 48</b></div>
+            <div class="bar-track"><div class="bar-fill" id="barReady" style="width:65%;background:linear-gradient(90deg,#6D28D9,#8B5CF6)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Front desk</span><h3>Arriving today</h3><p>Check in from the board — status updates everywhere</p></div><button class="btn btn-sm" data-goto="frontdesk">Open front desk →</button></div>
+          <div id="arrList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Live</span><h3>Activity</h3><p>Every event, as it happens</p></div><span class="pill p-teal"><span class="dot"></span>Live</span></div>
+          <div id="feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRONT DESK ============ -->
+    <section class="view" id="view-frontdesk">
+      <div class="grid g3" style="margin-bottom:16px">
+        <div class="card kpi"><div class="lab">Arrivals</div><div class="val num" id="fdArrCount">12</div><div class="delta"><b id="fdArrDone">3 checked in</b> · 9 to go</div></div>
+        <div class="card kpi"><div class="lab">Departures</div><div class="val num" id="fdDepCount">9</div><div class="delta"><b id="fdDepDone">2 checked out</b> · 7 to go</div></div>
+        <div class="card kpi"><div class="lab">In-house now</div><div class="val num" id="fdInCount">34</div><div class="delta">Guests on property · <b>2 VIP</b></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><span class="cap">Front desk board</span><h3>Today's movement</h3><p>One click checks a guest in or out — rooms, rack and KPIs follow</p></div>
+        <div class="tabs" id="fdTabs"><button class="tab on" data-t="arr">Arrivals · <span id="fdTabArr">12</span></button><button class="tab" data-t="dep">Departures · <span id="fdTabDep">9</span></button><button class="tab" data-t="in">In-house · <span id="fdTabIn">34</span></button></div></div>
+        <div id="fdList"></div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVATIONS ============ -->
+    <section class="view" id="view-reservations">
+      <div class="card">
+        <div class="card-head"><div><span class="cap">Reservations</span><h3>All bookings</h3><p id="resCount">18 reservations · Dec 3 – Dec 20, 2026</p></div><button class="btn btn-pri" id="btnNewRes">+ New reservation</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <input id="qRes" placeholder="Search guest, reference or room…" style="max-width:280px">
+          <select id="fStatus" style="max-width:170px"><option value="">All statuses</option><option>Confirmed</option><option>Checked in</option><option>Checked out</option><option>Pending</option><option>Cancelled</option></select>
+          <select id="fChannel" style="max-width:170px"><option value="">All channels</option><option>Direct</option><option>Booking.com</option><option>Expedia</option><option>Airbnb</option><option>Phone</option></select>
+          <select id="sortRes" style="max-width:190px"><option value="in">Sort: check-in date</option><option value="guest">Sort: guest A–Z</option><option value="rate">Sort: rate high → low</option><option value="nights">Sort: longest stay</option></select>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Guest</th><th>Reference</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Channel</th><th>Rate</th><th>Status</th></tr></thead>
+          <tbody id="resBody"></tbody>
+        </table></div>
+        <div class="empty" id="resEmpty" style="display:none"><div class="big">🛎</div><b>No reservation matches</b><br>Try clearing the search or the filters.<br><br><button class="btn btn-sm" id="resClear">Clear all filters</button></div>
+      </div>
+    </section>
+
+    <!-- ============ ROOM RACK ============ -->
+    <section class="view" id="view-rack">
+      <div class="card">
+        <div class="card-head"><div><span class="cap">Room rack</span><h3>December 3 – 16, 2026</h3><p>24 rooms · click a reservation bar to open it · teal line marks today</p></div>
+        <div class="legend"><span><i style="background:#2DD4BF"></i>In-house</span><span><i style="background:#D9A441"></i>Confirmed</span><span><i style="background:#F59E0B"></i>Pending</span><span><i style="background:#71717A"></i>Out of order</span></div></div>
+        <div class="rack-wrap" style="margin-top:14px"><div class="rack" id="rack"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ ROOMS & HOUSEKEEPING ============ -->
+    <section class="view" id="view-rooms">
+      <div class="grid g32" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Housekeeping</span><h3>Cleaning progress</h3><p id="hkSummary">31 of 48 rooms clean · 9 dirty · 5 inspecting · 3 out of order</p></div><button class="btn btn-sm" id="hkRefresh">Refresh board</button></div>
+          <div class="gauge-wrap">
+            <svg id="hkRing" width="132" height="132" viewBox="0 0 132 132"></svg>
+            <div><div class="gauge-num num" id="hkPct">65%</div><div class="gauge-lab">rooms clean<br><b style="color:var(--txt)" id="hkCount">31 / 48</b> ready</div></div>
+          </div>
+          <div style="margin-top:16px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--mut)">Turnover due before 15:00</span><b class="num" id="hkDue">9 rooms</b></div><div class="bar-track"><div class="bar-fill" id="hkBar" style="width:65%;background:linear-gradient(90deg,#0F766E,#2DD4BF)"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Today</span><h3>Housekeeping tasks</h3><p>Tick a task off when it is done</p></div></div>
+          <div id="hkTasks"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><span class="cap">Rooms</span><h3>By floor</h3><p>Change a room's status — the board, the rack and the KPIs follow</p></div>
+        <div class="tabs" id="hkFilter"><button class="tab on" data-hk="">All rooms</button><button class="tab" data-hk="Dirty">Dirty</button><button class="tab" data-hk="Inspecting">Inspecting</button><button class="tab" data-hk="Out of order">Out of order</button></div></div>
+        <div class="hk-grid" id="hkBoard"></div>
+      </div>
+    </section>
+
+    <!-- ============ GUESTS ============ -->
+    <section class="view" id="view-guests">
+      <div class="card">
+        <div class="card-head"><div><span class="cap">Guests</span><h3>Guest directory</h3><p id="guestCount">12 guests · 4 Gold · 3 Platinum · 3 Silver · 2 Member</p></div><button class="btn btn-pri" id="btnNewGuest">+ Add guest</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <input id="qGuest" placeholder="Search a guest…" style="max-width:280px">
+          <select id="fTier" style="max-width:170px"><option value="">All tiers</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Member</option></select>
+        </div>
+        <div class="grid g3" id="guestGrid"></div>
+        <div class="empty" id="guestEmpty" style="display:none"><div class="big">👤</div><b>No guest matches</b><br>Try another name or tier.</div>
+      </div>
+    </section>
+
+    <!-- ============ REVENUE ============ -->
+    <section class="view" id="view-revenue">
+      <div class="grid g4" style="margin-bottom:16px" id="revKpis">
+        <div class="card kpi"><div class="lab">Revenue · December</div><div class="val num">$<span class="count" data-count="486200" data-comma="1">0</span></div><div class="delta"><b>▲ 11.4%</b> vs November</div></div>
+        <div class="card kpi"><div class="lab">Forecast · next 30 days</div><div class="val num">$<span class="count" data-count="512400" data-comma="1">0</span></div><div class="delta">Pace <b>▲ 4.2%</b> ahead of target</div></div>
+        <div class="card kpi"><div class="lab">Direct share</div><div class="val num"><span class="count" data-count="38" data-suffix="%">0%</span></div><div class="delta">Highest margin channel · <b>▲ 3 pts</b></div></div>
+        <div class="card kpi"><div class="lab">Cancellation rate</div><div class="val num"><span class="count" data-count="6" data-suffix="%">0%</span></div><div class="delta"><b class="down">▼ 1.2 pts</b> vs last month</div></div>
+      </div>
+      <div class="grid g32" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Revenue</span><h3>12-week forecast</h3><p>Booked revenue per week · hover for the exact figure</p></div>
+          <div class="tabs" id="revRange"><button class="tab on" data-r="rev">Revenue</button><button class="tab" data-r="occ">Occupancy</button></div></div>
+          <div class="occ" id="revBars" style="height:170px"></div>
+          <div class="legend" style="margin-top:12px"><span><i style="background:#D9A441"></i>Booked</span><span><i style="background:rgba(255,255,255,.18)"></i>Projected</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Channels</span><h3>Revenue mix</h3><p>Share of December revenue · hover a segment</p></div></div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+            <svg id="chanDonut" width="168" height="168" viewBox="0 0 200 200" style="flex:none"></svg>
+            <div id="chanLegend" style="display:grid;gap:8px;font-size:13px;min-width:150px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Pricing</span><h3>ADR by channel</h3><p>Average daily rate · hover for the exact figure</p></div></div>
+          <div id="adrBars" style="display:grid;gap:12px"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Booking pace</span><h3>New bookings · last 7 days</h3><p>Bookings per day, by hour of day · hover a cell</p></div></div>
+          <div class="heat-lab"><span>Mon Nov 24</span><span>Sun Nov 30</span></div>
+          <div class="heat" id="paceHeat"></div>
+          <div class="legend" style="margin-top:10px"><span>Less</span><span><i style="background:rgba(217,164,65,.15)"></i><i style="background:rgba(217,164,65,.4)"></i><i style="background:rgba(217,164,65,.7)"></i><i style="background:#D9A441"></i></span><span>More</span></div>
+          <div style="margin-top:16px">
+            <div class="card-head" style="margin-bottom:8px"><div><span class="cap">Month over month</span><h3 style="font-size:15px">October → November</h3></div></div>
+            <div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Oct</th><th>Nov</th><th>Change</th></tr></thead><tbody id="momTable"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Hotel</span><h3>Hotel profile</h3><p>These details appear on confirmations and invoices</p></div></div>
+          <div class="f-group"><label class="f-lab">Hotel name</label><input id="setName" value="Maison Lumière"></div>
+          <div class="f-row"><div class="f-group"><label class="f-lab">City</label><input id="setCity" value="Paris 8ᵉ, France"></div><div class="f-group"><label class="f-lab">Rooms</label><input id="setRooms" type="number" value="24"></div></div>
+          <div class="f-group"><label class="f-lab">Check-in / check-out</label><input id="setTimes" value="Check-in 15:00 · Check-out 11:00"></div>
+          <button class="btn btn-pri" id="btnSaveHotel">Save hotel profile</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><span class="cap">Preferences</span><h3>Operations</h3><p>Saved instantly</p></div></div>
+          <div id="setList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- mobile tab bar -->
+<nav class="tabbar" id="tabbar">
+  <button class="on" data-nav="overview">▦<span>Overview</span></button>
+  <button data-nav="frontdesk">🛎<span>Front Desk</span></button>
+  <button data-nav="reservations">📅<span>Bookings</span></button>
+  <button data-nav="rack">▤<span>Rack</span></button>
+  <button data-nav="revenue">$<span>Revenue</span></button>
+</nav>
+
+<!-- drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Detail panel"></aside>
+
+<!-- new reservation modal -->
+<div class="modal" id="resModal"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="cap" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700">New reservation</span><h2 class="serif" style="font-size:23px;margin-top:4px" id="resModalTitle">Book a stay</h2></div><button class="icon-btn" id="resModalClose">✕</button></div>
+  <div class="steps"><i class="on" id="st1"></i><i id="st2"></i><i id="st3"></i></div>
+  <div id="resStep1">
+    <div class="f-row"><div class="f-group"><label class="f-lab">Check-in</label><input type="date" id="nrIn" value="2026-12-05" min="2026-12-03" max="2026-12-31"></div><div class="f-group"><label class="f-lab">Check-out</label><input type="date" id="nrOut" value="2026-12-08" min="2026-12-04" max="2027-01-15"></div></div>
+    <div class="f-group"><label class="f-lab">Room type</label><select id="nrType"><option>Standard — $149 / night</option><option>Deluxe — $219 / night</option><option selected>Suite — $329 / night</option><option>Penthouse — $590 / night</option></select></div>
+    <div class="f-group"><label class="f-lab">Channel</label><select id="nrChannel"><option>Direct</option><option>Booking.com</option><option>Expedia</option><option>Airbnb</option><option>Phone</option></select></div>
+    <div id="nrAvail" style="font-size:13px;color:var(--mut);margin-bottom:14px"></div>
+    <button class="btn btn-pri" id="nrNext1" style="width:100%;justify-content:center">Continue →</button>
+  </div>
+  <div id="resStep2" style="display:none">
+    <div class="f-group"><label class="f-lab">Guest name</label><input id="nrGuest" placeholder="e.g. Amélie Rousseau" value=""></div>
+    <div class="f-row"><div class="f-group"><label class="f-lab">Email</label><input id="nrEmail" type="email" placeholder="guest@example.com"></div><div class="f-group"><label class="f-lab">Guests</label><select id="nrPax"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option></select></div></div>
+    <div class="f-group"><label class="f-lab">Special requests (optional)</label><input id="nrNotes" placeholder="e.g. High floor, quiet room"></div>
+    <div id="nrErr" style="color:var(--rose);font-size:13px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:10px"><button class="btn" id="nrBack2">← Back</button><button class="btn btn-pri" id="nrNext2" style="flex:1;justify-content:center">Review booking →</button></div>
+  </div>
+  <div id="resStep3" style="display:none">
+    <div id="nrSummary"></div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="nrBack3">← Back</button><button class="btn btn-pri" id="nrConfirm" style="flex:1;justify-content:center">Confirm reservation</button></div>
+  </div>
+  <div id="resStep4" style="display:none;text-align:center;padding:10px 0">
+    <div style="font-size:44px">🎉</div>
+    <h3 class="serif" style="font-size:22px;margin:8px 0 4px">Reservation confirmed</h3>
+    <p style="color:var(--mut);font-size:13.5px" id="nrDoneText"></p>
+    <button class="btn btn-pri" id="nrDone" style="margin-top:16px">Done</button>
+  </div>
+</div></div>
+
+<!-- guest modal -->
+<div class="modal" id="guestModal"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="cap" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700">New guest</span><h2 class="serif" style="font-size:23px;margin-top:4px">Add a guest</h2></div><button class="icon-btn" id="guestModalClose">✕</button></div>
+  <div style="margin-top:16px">
+    <div class="f-group"><label class="f-lab">Full name</label><input id="ngName" placeholder="e.g. Sofia Marchetti"></div>
+    <div class="f-row"><div class="f-group"><label class="f-lab">Email</label><input id="ngEmail" type="email" placeholder="guest@example.com"></div><div class="f-group"><label class="f-lab">Tier</label><select id="ngTier"><option>Member</option><option>Silver</option><option>Gold</option><option>Platinum</option></select></div></div>
+    <div class="f-group"><label class="f-lab">Country</label><input id="ngCountry" placeholder="e.g. Italy"></div>
+    <div id="ngErr" style="color:var(--rose);font-size:13px;margin-bottom:10px"></div>
+    <button class="btn btn-pri" id="ngSave" style="width:100%;justify-content:center">Add guest</button>
+  </div>
+</div></div>
+
+<!-- palette -->
+<div class="palette" id="palette">
+  <input id="palInput" placeholder="Search guests, rooms, views…" autocomplete="off">
+  <div class="pal-list" id="palList"></div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/* ================= DATA (fictional, Dec 3 2026 = "today") ================= */
+const TODAY = "2026-12-03";
+const TOTAL_ROOMS = 24;
+const d2n = s => new Date(s + "T12:00:00").getTime();
+const fmt$ = n => "$" + Math.round(n).toLocaleString("en-US");
+const fmtDate = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const fmtDateFull = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const nights = (a, b) => Math.round((d2n(b) - d2n(a)) / 864e5);
+const overlaps = (r, day) => d2n(r.in) <= d2n(day) && d2n(day) < d2n(r.out);
+const AV = { "Camille Moreau": "#8B5CF6", "Jonas Weber": "#38BDF8", "Amélie Rousseau": "#D9A441", "Marco Bellini": "#2DD4BF", "Sofia Marchetti": "#FB7185", "Liam O'Connor": "#34D399", "Yuki Tanaka": "#F59E0B", "Emma Dubois": "#F472B6", "Noah Bennett": "#22D3EE", "Léa Fontaine": "#A78BFA", "Oliver Grant": "#94A3B8", "Chloé Bernard": "#E879F9" };
+const avColor = n => AV[n] || "#64748B";
+const initials = n => n.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+const ROOMS = [
+  { n: 101, type: "Standard", floor: 1 }, { n: 102, type: "Standard", floor: 1 },
+  { n: 103, type: "Standard", floor: 1 }, { n: 104, type: "Standard", floor: 1 },
+  { n: 105, type: "Standard", floor: 1 }, { n: 106, type: "Deluxe", floor: 1 },
+  { n: 107, type: "Deluxe", floor: 1 }, { n: 108, type: "Deluxe", floor: 1 },
+  { n: 201, type: "Deluxe", floor: 2 }, { n: 202, type: "Deluxe", floor: 2 },
+  { n: 203, type: "Deluxe", floor: 2 }, { n: 204, type: "Deluxe", floor: 2 },
+  { n: 205, type: "Suite", floor: 2 }, { n: 206, type: "Suite", floor: 2 },
+  { n: 207, type: "Suite", floor: 2 }, { n: 208, type: "Suite", floor: 2 },
+  { n: 301, type: "Suite", floor: 3 }, { n: 302, type: "Suite", floor: 3 },
+  { n: 303, type: "Suite", floor: 3 }, { n: 304, type: "Suite", floor: 3 },
+  { n: 305, type: "Penthouse", floor: 3 }, { n: 306, type: "Penthouse", floor: 3 },
+  { n: 307, type: "Deluxe", floor: 3 }, { n: 308, type: "Deluxe", floor: 3 },
+];
+const roomType = n => (ROOMS.find(r => r.n === n) || {}).type || "Standard";
+const RATE = { "Standard": 149, "Deluxe": 219, "Suite": 329, "Penthouse": 590 };
+
+let RES = [
+  { ref: "STY-2026-1041", guest: "Camille Moreau", room: 205, in: "2026-12-01", out: "2026-12-05", channel: "Direct", rate: 329, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1042", guest: "Jonas Weber", room: 102, in: "2026-12-03", out: "2026-12-06", channel: "Booking.com", rate: 149, status: "Confirmed", pax: 1 },
+  { ref: "STY-2026-1043", guest: "Amélie Rousseau", room: 301, in: "2026-12-03", out: "2026-12-07", channel: "Direct", rate: 329, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1044", guest: "Marco Bellini", room: 106, in: "2026-11-30", out: "2026-12-03", channel: "Expedia", rate: 219, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1045", guest: "Sofia Marchetti", room: 305, in: "2026-12-02", out: "2026-12-04", channel: "Direct", rate: 590, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1046", guest: "Liam O'Connor", room: 201, in: "2026-12-03", out: "2026-12-05", channel: "Airbnb", rate: 219, status: "Pending", pax: 2 },
+  { ref: "STY-2026-1047", guest: "Yuki Tanaka", room: 207, in: "2026-12-01", out: "2026-12-03", channel: "Booking.com", rate: 329, status: "Checked in", pax: 1 },
+  { ref: "STY-2026-1048", guest: "Emma Dubois", room: 103, in: "2026-12-03", out: "2026-12-06", channel: "Phone", rate: 149, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1049", guest: "Noah Bennett", room: 302, in: "2026-12-04", out: "2026-12-09", channel: "Expedia", rate: 329, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1050", guest: "Léa Fontaine", room: 107, in: "2026-12-02", out: "2026-12-05", channel: "Direct", rate: 219, status: "Checked in", pax: 1 },
+  { ref: "STY-2026-1051", guest: "Oliver Grant", room: 204, in: "2026-12-03", out: "2026-12-04", channel: "Booking.com", rate: 219, status: "Confirmed", pax: 1 },
+  { ref: "STY-2026-1052", guest: "Chloé Bernard", room: 303, in: "2026-12-05", out: "2026-12-10", channel: "Direct", rate: 329, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1053", guest: "Ethan Wright", room: 104, in: "2026-11-29", out: "2026-12-03", channel: "Expedia", rate: 149, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1054", guest: "Mia Kowalski", room: 208, in: "2026-12-03", out: "2026-12-08", channel: "Airbnb", rate: 329, status: "Pending", pax: 2 },
+  { ref: "STY-2026-1055", guest: "Lucas Meyer", room: 306, in: "2026-12-06", out: "2026-12-12", channel: "Direct", rate: 590, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1056", guest: "Ava Laurent", room: 202, in: "2026-12-01", out: "2026-12-06", channel: "Booking.com", rate: 219, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1057", guest: "Hugo Petit", room: 108, in: "2026-12-03", out: "2026-12-05", channel: "Phone", rate: 219, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1058", guest: "Inès Girard", room: 304, in: "2026-12-02", out: "2026-12-03", channel: "Direct", rate: 329, status: "Checked in", pax: 1 },
+  { ref: "STY-2026-1059", guest: "Gabriel Roche", room: 101, in: "2026-12-02", out: "2026-12-04", channel: "Direct", rate: 149, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1060", guest: "Sara Lindqvist", room: 203, in: "2026-12-03", out: "2026-12-09", channel: "Booking.com", rate: 219, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1061", guest: "Tom Becker", room: 105, in: "2026-12-01", out: "2026-12-04", channel: "Expedia", rate: 149, status: "Checked in", pax: 1 },
+  { ref: "STY-2026-1062", guest: "Nina Rossi", room: 206, in: "2026-12-04", out: "2026-12-07", channel: "Direct", rate: 329, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1063", guest: "Adam Novak", room: 307, in: "2026-12-02", out: "2026-12-07", channel: "Airbnb", rate: 219, status: "Checked in", pax: 2 },
+  { ref: "STY-2026-1064", guest: "Julie Marchand", room: 308, in: "2026-12-04", out: "2026-12-06", channel: "Phone", rate: 219, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1066", guest: "Omar Haddad", room: 101, in: "2026-12-12", out: "2026-12-16", channel: "Direct", rate: 149, status: "Confirmed", pax: 2 },
+  { ref: "STY-2026-1067", guest: "Clara Vidal", room: 303, in: "2026-12-13", out: "2026-12-18", channel: "Booking.com", rate: 329, status: "Confirmed", pax: 2 },
+];
+let HK = {}; // room number -> status
+function computeHK() {
+  HK = {};
+  ROOMS.forEach(r => {
+    const tonight = RES.find(x => x.room === r.n && overlaps(x, TODAY) && x.status !== "Cancelled");
+    if (tonight) HK[r.n] = tonight.status === "Checked in" ? "Occupied" : "Clean";
+    else if (RES.some(x => x.room === r.n && x.out === TODAY && (x.status === "Checked in" || x.status === "Checked out"))) HK[r.n] = "Dirty";
+    else HK[r.n] = "Clean";
+  });
+  HK[306] = "Out of order"; // maintenance until Dec 5
+}
+let GUESTS = [
+  { name: "Camille Moreau", tier: "Gold", stays: 14, spend: 6840, country: "France", email: "camille.moreau@example.com", last: "Dec 1, 2026" },
+  { name: "Jonas Weber", tier: "Member", stays: 2, spend: 890, country: "Germany", email: "jonas.weber@example.com", last: "Dec 3, 2026" },
+  { name: "Amélie Rousseau", tier: "Platinum", stays: 23, spend: 14250, country: "France", email: "amelie.rousseau@example.com", last: "Dec 3, 2026" },
+  { name: "Marco Bellini", tier: "Silver", stays: 6, spend: 2310, country: "Italy", email: "marco.bellini@example.com", last: "Nov 30, 2026" },
+  { name: "Sofia Marchetti", tier: "Platinum", stays: 19, spend: 11880, country: "Italy", email: "sofia.marchetti@example.com", last: "Dec 2, 2026" },
+  { name: "Liam O'Connor", tier: "Member", stays: 1, spend: 438, country: "Ireland", email: "liam.oconnor@example.com", last: "Dec 3, 2026" },
+  { name: "Yuki Tanaka", tier: "Gold", stays: 11, spend: 5940, country: "Japan", email: "yuki.tanaka@example.com", last: "Dec 1, 2026" },
+  { name: "Emma Dubois", tier: "Silver", stays: 5, spend: 1875, country: "Belgium", email: "emma.dubois@example.com", last: "Dec 3, 2026" },
+  { name: "Noah Bennett", tier: "Gold", stays: 9, spend: 4210, country: "United States", email: "noah.bennett@example.com", last: "Dec 4, 2026" },
+  { name: "Léa Fontaine", tier: "Silver", stays: 4, spend: 1420, country: "France", email: "lea.fontaine@example.com", last: "Dec 2, 2026" },
+  { name: "Oliver Grant", tier: "Member", stays: 3, spend: 1050, country: "United Kingdom", email: "oliver.grant@example.com", last: "Dec 3, 2026" },
+  { name: "Chloé Bernard", tier: "Platinum", stays: 27, spend: 16930, country: "France", email: "chloe.bernard@example.com", last: "Dec 5, 2026" },
+];
+let TASKS = [
+  { id: 1, label: "Turn over rooms 104, 106, 207, 304 (departures)", done: false },
+  { id: 2, label: "Deep clean Suite 205 — VIP arrival Dec 5", done: false },
+  { id: 3, label: "Restock minibar — floor 2", done: true },
+  { id: 4, label: "Inspect Penthouse 306 — maintenance follow-up", done: false },
+  { id: 5, label: "Laundry pickup — 14:00", done: true },
+  { id: 6, label: "Prepare welcome amenities — 8 arrivals", done: false },
+];
+let FEED = [
+  { t: "09:38", txt: "<b>Sofia Marchetti</b> requested late check-out (Suite 305) — approved until 13:00" },
+  { t: "09:21", txt: "New booking · <b>Sara Lindqvist</b> — Deluxe 203, Dec 3 → 9, Booking.com" },
+  { t: "09:05", txt: "<b>Room 207</b> marked Dirty after Yuki Tanaka's departure" },
+  { t: "08:47", txt: "Payment received · <b>$1,180</b> — folio 1041 (Camille Moreau)" },
+  { t: "08:30", txt: "<b>Housekeeping</b> started turnover on floor 1" },
+  { t: "08:12", txt: "New booking · <b>Clara Vidal</b> — Suite 303, Dec 13 → 18" },
+  { t: "07:58", txt: "<b>Amélie Rousseau</b> (Platinum) pre-checked in online" },
+];
+const SETTINGS = [
+  { k: "notify", label: "Arrival notifications", sub: "Ping the front desk 30 min before each arrival", on: true },
+  { k: "autoassign", label: "Auto-assign rooms", sub: "Suggest the best available room for new bookings", on: true },
+  { k: "hkalerts", label: "Housekeeping alerts", sub: "Alert when a dirty room blocks an arrival", on: true },
+  { k: "upsell", label: "Upsell prompts at check-in", sub: "Offer Suite upgrades when available", on: false },
+  { k: "digest", label: "Daily revenue digest", sub: "Email a summary to the manager at 18:00", on: true },
+];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200); }
+function pushFeed(txt) { const now = new Date(); const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"); FEED.unshift({ t: hh + ":" + mm, txt }); renderFeed(); }
+
+/* tooltip (rule JULIUS 2026-11-18: every chart reacts to hover) */
+const tip = $("#tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let lx = Math.min(x + 14, window.innerWidth - w - 10);
+  let ly = Math.min(y + 14, window.innerHeight - h - 10);
+  if (lx < 10) lx = 10; if (ly < 10) ly = 10;
+  tip.style.left = lx + "px"; tip.style.top = ly + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+function bindTip(el, htmlFn) {
+  el.addEventListener("mousemove", e => showTip(htmlFn(), e.clientX, e.clientY));
+  el.addEventListener("mouseleave", hideTip);
+}
+function sparkline(svg, data, color) {
+  const w = 86, h = 30, max = Math.max(...data), min = Math.min(...data);
+  const pts = data.map((v, i) => ((i / (data.length - 1)) * (w - 4) + 2).toFixed(1) + "," + (h - 4 - ((v - min) / (max - min || 1)) * (h - 8)).toFixed(1)).join(" ");
+  svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w - 2}" cy="${(h - 4 - ((data[data.length - 1] - min) / (max - min || 1)) * (h - 8)).toFixed(1)}" r="2.6" fill="${color}"/>`;
+  svg.style.cursor = "pointer";
+  bindTip(svg, () => `<b>${data[data.length - 1]}</b><small>latest · 7-day trend</small>`);
+}
+function ring(svg, pct, color, track, label, tipHtml) {
+  const C = 2 * Math.PI * 54;
+  svg.innerHTML = `<circle cx="66" cy="66" r="54" fill="none" stroke="${track || "rgba(128,128,128,.18)"}" stroke-width="11"/><circle cx="66" cy="66" r="54" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/><text x="66" y="62" text-anchor="middle" style="font:700 24px Inter,sans-serif;fill:var(--txt)" pointer-events="none">${pct}%</text><text x="66" y="80" text-anchor="middle" style="font:500 10px Inter,sans-serif;fill:var(--mut)" pointer-events="none">${label || "OCCUPANCY"}</text>`;
+  svg.style.cursor = "pointer";
+  bindTip(svg, () => tipHtml || `<b>${pct}% occupied tonight</b><small>${Math.round(TOTAL_ROOMS * pct / 100)} of ${TOTAL_ROOMS} rooms sold</small>`);
+}
+
+/* ================= derived numbers ================= */
+function tonightRooms() { return RES.filter(r => overlaps(r, TODAY) && r.status !== "Cancelled"); }
+function arrivalsToday() { return RES.filter(r => r.in === TODAY && r.status !== "Cancelled"); }
+function departuresToday() { return RES.filter(r => r.out === TODAY && r.status === "Checked in"); }
+function inHouse() { return RES.filter(r => r.status === "Checked in" && overlaps(r, TODAY)); }
+function kpiValues() {
+  const t = tonightRooms();
+  const occ = Math.round(t.length / TOTAL_ROOMS * 100);
+  const adr = t.length ? Math.round(t.reduce((s, r) => s + r.rate, 0) / t.length) : 0;
+  const revpar = Math.round(adr * occ / 100);
+  const roomsRev = t.reduce((s, r) => s + r.rate, 0);
+  const revenue = roomsRev + 1920 + 720;
+  return { occ, adr, revpar, revenue, roomsRev };
+}
+function animateCounts(scope) {
+  (scope || document).querySelectorAll(".count").forEach(el => {
+    const target = +el.dataset.count, suf = el.dataset.suffix || "", comma = el.dataset.comma;
+    const start = performance.now(), dur = 900;
+    const step = now => {
+      const p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      const v = Math.round(target * e);
+      el.textContent = (comma ? v.toLocaleString("en-US") : v) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ================= OVERVIEW ================= */
+const OCC_FORECAST = [63, 66, 71, 76, 79, 83, 80, 74, 70, 67, 64, 68, 72, 75]; // Dec 3..16
+function bookedPct(dayStr) {
+  const n = RES.filter(r => overlaps(r, dayStr) && r.status !== "Cancelled").length;
+  return Math.round(n / TOTAL_ROOMS * 100);
+}
+function dayStr(offset) { const d = new Date("2026-12-03T12:00:00"); d.setDate(d.getDate() + offset); return d.toISOString().slice(0, 10); }
+function renderKpis() {
+  const k = kpiValues();
+  const map = [["#sparkOcc", "occ"], ["#sparkAdr", "adr"], ["#sparkRevpar", "revpar"], ["#sparkRev", "revenue"]];
+  const counts = $$("#kpis .count");
+  counts[0].dataset.count = k.occ; counts[0].dataset.suffix = "%";
+  counts[1].dataset.count = k.adr;
+  counts[2].dataset.count = k.revpar;
+  counts[3].dataset.count = k.revenue; counts[3].dataset.comma = "1";
+  // revenue breakdown line
+  $$("#kpis .kpi")[3].querySelector(".delta").textContent = `Rooms ${fmt$(k.roomsRev)} · F&B $1,920 · Spa $720`;
+  sparkline($("#sparkOcc"), [58, 61, 55, 66, 63, 69, k.occ], "#D9A441");
+  sparkline($("#sparkAdr"), [228, 236, 241, 233, 244, 239, k.adr], "#2DD4BF");
+  sparkline($("#sparkRevpar"), [132, 144, 132, 154, 153, 165, k.revpar], "#8B5CF6");
+  sparkline($("#sparkRev"), [5210, 5840, 5490, 6120, 5980, 6710, k.revenue], "#F59E0B");
+  animateCounts($("#kpis"));
+  // tonight gauge
+  ring($("#tonightGauge"), k.occ, "#D9A441");
+  $("#gaugeVal").textContent = k.occ + "%";
+  $("#gaugeRooms").textContent = tonightRooms().length + " of " + TOTAL_ROOMS + " rooms";
+  const arr = arrivalsToday(), dep = departuresToday();
+  const ready = Object.values(HK).filter(s => s === "Clean").length;
+  $("#statArr").textContent = arr.length;
+  $("#statDep").textContent = dep.length;
+  $("#statReady").textContent = ready + " / " + TOTAL_ROOMS;
+  $("#barArr").style.width = Math.round(arr.length / TOTAL_ROOMS * 100) + "%";
+  $("#barDep").style.width = Math.round(dep.length / TOTAL_ROOMS * 100) + "%";
+  $("#barReady").style.width = Math.round(ready / TOTAL_ROOMS * 100) + "%";
+  $("#navArrivals").textContent = arr.filter(r => r.status === "Confirmed" || r.status === "Pending").length;
+  $("#navRes").textContent = RES.filter(r => r.status !== "Cancelled").length;
+  $("#navDirty").textContent = Object.values(HK).filter(s => s === "Dirty").length;
+  $("#viewSub").textContent = `Thursday, December 3, 2026 · ${arr.length} arrivals · ${dep.length} departures · occupancy ${k.occ}%`;
+}
+function renderOcc() {
+  const range = +($("#occRange .tab.on")?.dataset.r || 14);
+  const wrap = $("#occBars"); wrap.innerHTML = "";
+  const days = range === 30 ? 30 : range;
+  for (let i = 0; i < days; i++) {
+    const ds = dayStr(i);
+    const booked = bookedPct(ds);
+    const fc = i < 14 ? OCC_FORECAST[i] : Math.round(66 + 12 * Math.sin(i * 0.7) + (i % 3) * 2);
+    const proj = Math.max(0, fc - booked);
+    const col = document.createElement("div"); col.className = "col";
+    const v = document.createElement("div"); v.className = "v num"; v.textContent = fc + "%";
+    const bar = document.createElement("div"); bar.className = "b" + (i === 0 ? " today" : "");
+    bar.style.height = Math.max(4, fc) + "%";
+    bar.style.background = i === 0
+      ? "linear-gradient(180deg,#2DD4BF,rgba(45,212,191,.25))"
+      : `linear-gradient(180deg,#D9A441 ${booked / fc * 100}%,rgba(217,164,65,.22) ${booked / fc * 100}%)`;
+    bindTip(bar, () => `<b>${fmtDateFull(ds)} · ${fc}% forecast</b><small>${booked}% booked (${Math.round(booked / 100 * TOTAL_ROOMS)} rooms) · ${proj}% projected</small>`);
+    const d = document.createElement("div"); d.className = "d"; d.textContent = new Date(ds + "T12:00:00").toLocaleDateString("en-US", { day: "numeric" }) + " " + new Date(ds + "T12:00:00").toLocaleDateString("en-US", { month: "short" });
+    col.append(v, bar, d); wrap.append(col);
+  }
+}
+function renderArrivals() {
+  const arr = arrivalsToday().sort((a, b) => a.guest.localeCompare(b.guest));
+  $("#arrList").innerHTML = arr.slice(0, 5).map(r => `
+    <div class="arr-row">
+      <div class="avt" style="background:${avColor(r.guest)}">${initials(r.guest)}</div>
+      <div class="meta"><b>${esc(r.guest)}</b><small>${roomType(r.room)} · Room ${r.room} · ${r.pax} guest${r.pax > 1 ? "s" : ""} · ${fmt$(r.rate)}/night</small></div>
+      ${r.status === "Confirmed" || r.status === "Pending" ? `<button class="btn btn-sm btn-pri" data-checkin="${r.ref}">Check in</button>` : `<span class="pill p-teal"><span class="dot"></span>Checked in</span>`}
+    </div>`).join("") || `<div class="empty">No arrivals today.</div>`;
+}
+function renderFeed() {
+  $("#feed").innerHTML = FEED.slice(0, 7).map(f => `
+    <div class="arr-row"><span class="mono" style="color:var(--dim);font-size:12px;flex:none">${f.t}</span><div class="meta" style="font-size:13px">${f.txt}</div></div>`).join("");
+}
+
+/* ================= FRONT DESK ================= */
+let fdTab = "arr";
+function fdRows() {
+  if (fdTab === "arr") return arrivalsToday();
+  if (fdTab === "dep") return departuresToday();
+  return inHouse();
+}
+function renderFrontDesk() {
+  const arr = arrivalsToday(), dep = departuresToday(), inh = inHouse();
+  $("#fdArrCount").textContent = arr.length;
+  $("#fdDepCount").textContent = dep.length;
+  $("#fdInCount").textContent = inh.length;
+  $("#fdArrDone").textContent = arr.filter(r => r.status === "Checked in").length + " checked in";
+  $("#fdDepDone").textContent = RES.filter(r => r.out === TODAY && r.status === "Checked out").length + " checked out";
+  $("#fdTabArr").textContent = arr.length;
+  $("#fdTabDep").textContent = dep.length;
+  $("#fdTabIn").textContent = inh.length;
+  const rows = fdRows();
+  $("#fdList").innerHTML = rows.map(r => {
+    const g = GUESTS.find(x => x.name === r.guest);
+    const action = fdTab === "arr" && (r.status === "Confirmed" || r.status === "Pending")
+      ? `<button class="btn btn-sm btn-pri" data-checkin="${r.ref}">Check in</button>`
+      : fdTab === "dep" ? `<button class="btn btn-sm" data-checkout="${r.ref}">Check out</button>`
+      : `<span class="pill p-teal"><span class="dot"></span>In-house</span>`;
+    return `<div class="arr-row">
+      <div class="avt" style="background:${avColor(r.guest)}">${initials(r.guest)}</div>
+      <div class="meta"><b>${esc(r.guest)} ${g ? `<span class="tier tier-${g.tier === "Platinum" ? "plat" : g.tier === "Gold" ? "gold" : g.tier === "Silver" ? "sil" : "mem"}">· ${g.tier}</span>` : ""}</b>
+      <small>${roomType(r.room)} · Room ${r.room} · ${fmtDate(r.in)} → ${fmtDate(r.out)} · ${nights(r.in, r.out)} nights · ${r.channel} · ${fmt$(r.rate)}/night</small></div>
+      ${r.status === "Pending" ? `<span class="pill p-amber">Pending</span>` : ""}
+      ${action}
+      <button class="btn btn-sm btn-ghost" data-open-res="${r.ref}">Details</button>
+    </div>`;
+  }).join("") || `<div class="empty"><div class="big">🛎</div><b>Nothing here</b><br>No ${fdTab === "arr" ? "arrivals" : fdTab === "dep" ? "departures" : "guests in-house"} for this tab.</div>`;
+}
+function doCheckin(ref) {
+  const r = RES.find(x => x.ref === ref); if (!r) return;
+  r.status = "Checked in"; computeHK();
+  pushFeed(`<b>${esc(r.guest)}</b> checked in — Room ${r.room} (${roomType(r.room)})`);
+  toast(`${r.guest} checked in — Room ${r.room}`);
+  renderAll();
+}
+function doCheckout(ref) {
+  const r = RES.find(x => x.ref === ref); if (!r) return;
+  r.status = "Checked out"; computeHK();
+  pushFeed(`<b>${esc(r.guest)}</b> checked out — Room ${r.room} marked Dirty`);
+  toast(`${r.guest} checked out — Room ${r.room} needs turnover`);
+  renderAll();
+}
+
+/* ================= RESERVATIONS ================= */
+const ST_PILL = { "Confirmed": "p-brass", "Checked in": "p-teal", "Checked out": "p-mut", "Pending": "p-amber", "Cancelled": "p-rose" };
+function renderResTable() {
+  const q = ($("#qRes").value || "").toLowerCase();
+  const fs = $("#fStatus").value, fc = $("#fChannel").value, sort = $("#sortRes").value;
+  let list = RES.filter(r =>
+    (!fs || r.status === fs) && (!fc || r.channel === fc) &&
+    (!q || r.guest.toLowerCase().includes(q) || r.ref.toLowerCase().includes(q) || String(r.room).includes(q)));
+  if (sort === "guest") list.sort((a, b) => a.guest.localeCompare(b.guest));
+  else if (sort === "rate") list.sort((a, b) => b.rate - a.rate);
+  else if (sort === "nights") list.sort((a, b) => nights(b.in, b.out) - nights(a.in, a.out));
+  else list.sort((a, b) => d2n(a.in) - d2n(b.in));
+  $("#resCount").textContent = `${list.length} reservation${list.length === 1 ? "" : "s"} · Dec 3 – Dec 20, 2026`;
+  $("#resEmpty").style.display = list.length ? "none" : "block";
+  $("#resBody").innerHTML = list.map(r => `
+    <tr data-open-res="${r.ref}">
+      <td><div class="row-guest"><div class="avt" style="background:${avColor(r.guest)}">${initials(r.guest)}</div><div><b>${esc(r.guest)}</b><small>${r.pax} guest${r.pax > 1 ? "s" : ""}</small></div></div></td>
+      <td class="mono" style="font-size:12px">${r.ref}</td>
+      <td><b>${r.room}</b> <span style="color:var(--mut);font-size:12px">${roomType(r.room)}</span></td>
+      <td class="num">${fmtDate(r.in)}</td><td class="num">${fmtDate(r.out)}</td>
+      <td class="num">${nights(r.in, r.out)}</td><td>${r.channel}</td>
+      <td class="num"><b>${fmt$(r.rate)}</b><span style="color:var(--mut);font-size:12px"> / night</span><br><small style="color:var(--mut)">${fmt$(r.rate * nights(r.in, r.out))} total</small></td>
+      <td><span class="pill ${ST_PILL[r.status]}"><span class="dot"></span>${r.status}</span></td>
+    </tr>`).join("");
+}
+function openResDrawer(ref) {
+  const r = RES.find(x => x.ref === ref); if (!r) return;
+  const g = GUESTS.find(x => x.name === r.guest);
+  const total = r.rate * nights(r.in, r.out);
+  $("#drawer").innerHTML = `
+    <button class="icon-btn" id="drawerClose" style="margin-left:auto">✕</button>
+    <span class="pill ${ST_PILL[r.status]}" style="margin-top:14px"><span class="dot"></span>${r.status}</span>
+    <h2>${esc(r.guest)}</h2>
+    <div class="sub">${r.ref} · booked via ${r.channel}</div>
+    <div style="display:flex;gap:10px;margin:16px 0"><div class="avt" style="background:${avColor(r.guest)};width:44px;height:44px;font-size:14px">${initials(r.guest)}</div>
+    <div style="font-size:13px;color:var(--mut)">${g ? `${g.tier} member · ${g.stays} stays · ${fmt$(g.spend)} lifetime<br>${esc(g.email)} · ${esc(g.country)}` : "New guest"}</div></div>
+    <div class="kv"><span>Room</span><b>${r.room} · ${roomType(r.room)}</b></div>
+    <div class="kv"><span>Check-in</span><b>${fmtDateFull(r.in)} · 15:00</b></div>
+    <div class="kv"><span>Check-out</span><b>${fmtDateFull(r.out)} · 11:00</b></div>
+    <div class="kv"><span>Nights</span><b>${nights(r.in, r.out)}</b></div>
+    <div class="kv"><span>Guests</span><b>${r.pax}</b></div>
+    <div class="kv"><span>Rate</span><b>${fmt$(r.rate)} / night</b></div>
+    <div class="kv"><span>Total stay</span><b>${fmt$(total)}</b></div>
+    <div style="display:grid;gap:9px;margin-top:18px">
+      ${r.status === "Confirmed" || r.status === "Pending" ? `<button class="btn btn-pri" data-checkin="${r.ref}" style="justify-content:center">Check in now</button>` : ""}
+      ${r.status === "Checked in" ? `<button class="btn" data-checkout="${r.ref}" style="justify-content:center">Check out</button>` : ""}
+      ${r.status !== "Cancelled" && r.status !== "Checked out" ? `<button class="btn btn-danger" data-cancel="${r.ref}" style="justify-content:center">Cancel reservation</button>` : ""}
+    </div>`;
+  $("#overlay").classList.add("open"); $("#drawer").classList.add("open");
+  $("#drawerClose").onclick = closeDrawer;
+}
+function closeDrawer() { $("#overlay").classList.remove("open"); $("#drawer").classList.remove("open"); }
+$("#overlay").addEventListener("click", closeDrawer);
+
+/* new reservation flow */
+let nrStep = 1, nrData = {};
+function nrShow(n) {
+  nrStep = n;
+  [1, 2, 3, 4].forEach(i => $("#resStep" + i).style.display = i === n ? "block" : "none");
+  [1, 2, 3].forEach(i => $("#st" + i).classList.toggle("on", i <= n));
+}
+function nrAvailText() {
+  const type = $("#nrType").value.split(" — ")[0], a = $("#nrIn").value, b = $("#nrOut").value;
+  if (!a || !b || d2n(b) <= d2n(a)) { $("#nrAvail").textContent = "Choose valid dates (check-out after check-in)."; return 0; }
+  const taken = new Set(RES.filter(r => r.status !== "Cancelled" && roomType(r.room) === type && d2n(r.in) < d2n(b) && d2n(a) < d2n(r.out)).map(r => r.room));
+  const free = ROOMS.filter(r => r.type === type && !taken.has(r.n) && HK[r.n] !== "Out of order");
+  const n = nights(a, b), rate = RATE[type];
+  $("#nrAvail").innerHTML = `<b style="color:var(--teal)">${free.length} ${type} room${free.length === 1 ? "" : "s"} available</b> · ${n} night${n === 1 ? "" : "s"} · ${fmt$(rate)} / night · total <b style="color:var(--txt)">${fmt$(rate * n)}</b>`;
+  return free.length ? free[0].n : 0;
+}
+function openResModal() {
+  nrShow(1); $("#resModal").classList.add("open"); $("#overlay").classList.add("open");
+  nrAvailText();
+}
+function closeResModal() { $("#resModal").classList.remove("open"); if (!$("#drawer").classList.contains("open")) $("#overlay").classList.remove("open"); }
+["nrIn", "nrOut", "nrType"].forEach(id => $("#" + id).addEventListener("change", nrAvailText));
+$("#btnNewTop").onclick = openResModal;
+$("#btnNewRes").onclick = openResModal;
+$("#resModalClose").onclick = closeResModal;
+$("#nrNext1").onclick = () => {
+  const room = nrAvailText();
+  if (!room) { toast("No room of that type is free for these dates"); return; }
+  nrData.room = room; nrShow(2);
+};
+$("#nrBack2").onclick = () => nrShow(1);
+$("#nrNext2").onclick = () => {
+  const name = $("#nrGuest").value.trim(), email = $("#nrEmail").value.trim();
+  if (name.length < 3) { $("#nrErr").textContent = "Please enter the guest's full name."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#nrErr").textContent = "Please enter a valid email address."; return; }
+  $("#nrErr").textContent = "";
+  nrData.guest = name; nrData.email = email; nrData.pax = $("#nrPax").value; nrData.notes = $("#nrNotes").value.trim();
+  const type = $("#nrType").value.split(" — ")[0], a = $("#nrIn").value, b = $("#nrOut").value, n = nights(a, b), rate = RATE[type];
+  $("#nrSummary").innerHTML = `
+    <div class="kv"><span>Guest</span><b>${esc(name)}</b></div>
+    <div class="kv"><span>Room</span><b>${nrData.room} · ${type}</b></div>
+    <div class="kv"><span>Stay</span><b>${fmtDateFull(a)} → ${fmtDateFull(b)}</b></div>
+    <div class="kv"><span>Nights</span><b>${n}</b></div>
+    <div class="kv"><span>Channel</span><b>${$("#nrChannel").value}</b></div>
+    <div class="kv"><span>Rate</span><b>${fmt$(rate)} / night</b></div>
+    <div class="kv"><span>Total</span><b>${fmt$(rate * n)}</b></div>
+    ${nrData.notes ? `<div class="kv"><span>Requests</span><b>${esc(nrData.notes)}</b></div>` : ""}`;
+  nrShow(3);
+};
+$("#nrBack3").onclick = () => nrShow(2);
+$("#nrConfirm").onclick = () => {
+  const type = $("#nrType").value.split(" — ")[0], a = $("#nrIn").value, b = $("#nrOut").value;
+  const maxRef = Math.max(...RES.map(r => +r.ref.slice(-4)));
+  const ref = "STY-2026-" + (maxRef + 1);
+  RES.push({ ref, guest: nrData.guest, room: nrData.room, in: a, out: b, channel: $("#nrChannel").value, rate: RATE[type], status: "Confirmed", pax: parseInt(nrData.pax) || 2 });
+  if (!GUESTS.some(g => g.name === nrData.guest)) GUESTS.push({ name: nrData.guest, tier: "Member", stays: 1, spend: RATE[type] * nights(a, b), country: "—", email: nrData.email, last: fmtDate(a) + ", 2026" });
+  computeHK();
+  $("#nrDoneText").innerHTML = `<b>${esc(nrData.guest)}</b> · Room ${nrData.room} (${type}) · ${fmtDate(a)} → ${fmtDate(b)}<br>Reference <span class="mono">${ref}</span> · confirmation sent to ${esc(nrData.email)}`;
+  pushFeed(`New booking · <b>${esc(nrData.guest)}</b> — ${type} ${nrData.room}, ${fmtDate(a)} → ${fmtDate(b)}`);
+  nrShow(4); renderAll();
+};
+$("#nrDone").onclick = () => { closeResModal(); goView("reservations"); toast("Reservation created — it now appears in the table and the rack"); };
+
+/* ================= ROOM RACK ================= */
+function renderRack() {
+  const days = 14, start = d2n(TODAY);
+  let html = `<div class="rack-head"><div></div><div class="rack-days">` +
+    Array.from({ length: days }, (_, i) => { const d = new Date(start + i * 864e5); return `<span class="${i === 0 ? "today" : ""}">${d.toLocaleDateString("en-US", { weekday: "short" })} ${d.getDate()}</span>`; }).join("") + `</div></div>`;
+  ROOMS.forEach(room => {
+    const bars = RES.filter(r => r.room === room.n && r.status !== "Cancelled" && d2n(r.out) > start && d2n(r.in) < start + days * 864e5).map(r => {
+      const s = Math.max(0, (d2n(r.in) - start) / 864e5), e = Math.min(days, (d2n(r.out) - start) / 864e5);
+      const cls = r.status === "Checked in" ? "rb-in" : r.status === "Pending" ? "rb-pend" : "rb-conf";
+      return `<div class="rack-bar ${cls}" data-open-res="${r.ref}" style="left:${(s / days * 100).toFixed(2)}%;width:${((e - s) / days * 100).toFixed(2)}%" title="${esc(r.guest)}">${esc(r.guest.split(" ")[0])} · ${fmtDate(r.in)}–${fmtDate(r.out)}</div>`;
+    }).join("");
+    const maint = room.n === 306 ? `<div class="rack-bar rb-maint" style="left:0%;width:${(2 / days * 100).toFixed(1)}%">Maintenance</div>` : "";
+    html += `<div class="rack-row"><div class="rack-room"><b>Room ${room.n}</b><small>${room.type} · Floor ${room.floor} · ${HK[room.n] || ""}</small></div>
+      <div class="rack-lane"><div class="rack-today" style="left:${(0.5 / days * 100).toFixed(2)}%"></div>${bars}${maint}</div></div>`;
+  });
+  $("#rack").innerHTML = html;
+}
+
+/* ================= ROOMS & HOUSEKEEPING ================= */
+let hkFilter = "";
+function renderHK() {
+  const counts = { Clean: 0, Dirty: 0, Inspecting: 0, Occupied: 0, "Out of order": 0 };
+  Object.values(HK).forEach(s => counts[s] = (counts[s] || 0) + 1);
+  const clean = counts.Clean, total = TOTAL_ROOMS;
+  const pct = Math.round(clean / total * 100);
+  $("#hkSummary").textContent = `${clean} of ${total} rooms clean · ${counts.Dirty} dirty · ${counts.Inspecting} inspecting · ${counts["Out of order"]} out of order`;
+  $("#hkPct").textContent = pct + "%";
+  $("#hkCount").textContent = `${clean} / ${total}`;
+  $("#hkBar").style.width = pct + "%";
+  $("#hkDue").textContent = counts.Dirty + " rooms";
+  ring($("#hkRing"), pct, "#2DD4BF", undefined, "CLEAN", `<b>${pct}% of rooms clean</b><small>${clean} of ${total} rooms ready for check-in</small>`);
+  // tasks
+  $("#hkTasks").innerHTML = TASKS.map(t => `
+    <label class="arr-row" style="cursor:pointer"><input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""} style="width:18px;height:18px;accent-color:#2DD4BF;flex:none">
+    <div class="meta" style="${t.done ? "text-decoration:line-through;color:var(--mut)" : ""}"><b style="font-weight:500;white-space:normal">${esc(t.label)}</b></div>
+    ${t.done ? `<span class="pill p-ok">Done</span>` : `<span class="pill p-amber">To do</span>`}</label>`).join("");
+  // board
+  const board = $("#hkBoard"); board.innerHTML = "";
+  [1, 2, 3].forEach(f => {
+    const rooms = ROOMS.filter(r => r.floor === f && (!hkFilter || HK[r.n] === hkFilter));
+    if (!rooms.length) return;
+    const div = document.createElement("div"); div.className = "hk-floor";
+    div.innerHTML = `<h4>Floor ${f} <span style="color:var(--mut);font-weight:500;font-size:12px">${rooms.length} rooms</span></h4>` +
+      rooms.map(r => {
+        const st = HK[r.n];
+        const dot = { "Clean": "st-clean", "Dirty": "st-dirty", "Inspecting": "st-insp", "Occupied": "st-occ", "Out of order": "st-ooo" }[st];
+        return `<div class="hk-room"><span class="st-dot ${dot}"></span><div><b>Room ${r.n}</b><small>${r.type} · ${st}</small></div>
+          <select data-hk-room="${r.n}" aria-label="Status of room ${r.n}">
+            ${["Clean", "Dirty", "Inspecting", "Occupied", "Out of order"].map(o => `<option ${o === st ? "selected" : ""}>${o}</option>`).join("")}
+          </select></div>`;
+      }).join("");
+    board.append(div);
+  });
+  if (!board.children.length) board.innerHTML = `<div class="empty"><div class="big">✨</div><b>No ${esc(hkFilter)} rooms</b><br>Nothing to show for this filter.</div>`;
+}
+
+/* ================= GUESTS ================= */
+function tierCls(t) { return t === "Platinum" ? "tier-plat" : t === "Gold" ? "tier-gold" : t === "Silver" ? "tier-sil" : "tier-mem"; }
+function renderGuests() {
+  const q = ($("#qGuest").value || "").toLowerCase(), ft = $("#fTier").value;
+  const list = GUESTS.filter(g => (!ft || g.tier === ft) && (!q || g.name.toLowerCase().includes(q) || g.country.toLowerCase().includes(q)));
+  const counts = {};
+  GUESTS.forEach(g => counts[g.tier] = (counts[g.tier] || 0) + 1);
+  $("#guestCount").textContent = `${GUESTS.length} guests · ${counts.Gold || 0} Gold · ${counts.Platinum || 0} Platinum · ${counts.Silver || 0} Silver · ${counts.Member || 0} Member`;
+  $("#guestEmpty").style.display = list.length ? "none" : "block";
+  $("#guestGrid").innerHTML = list.map(g => `
+    <div class="card guest-card" data-guest="${esc(g.name)}" style="cursor:pointer">
+      <div class="avt" style="background:${avColor(g.name)}">${initials(g.name)}</div>
+      <div style="min-width:0;flex:1"><b style="font-size:14.5px">${esc(g.name)}</b>
+      <div class="tier ${tierCls(g.tier)}" style="margin:2px 0 6px">${g.tier}</div>
+      <div style="font-size:12.5px;color:var(--mut)">${esc(g.country)} · ${esc(g.email)}</div>
+      <div style="display:flex;gap:16px;margin-top:9px;font-size:12.5px"><span><b class="num">${g.stays}</b> <span style="color:var(--mut)">stays</span></span><span><b class="num">${fmt$(g.spend)}</b> <span style="color:var(--mut)">lifetime</span></span></div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">Last stay: ${g.last}</div></div>
+    </div>`).join("");
+}
+function openGuestDrawer(name) {
+  const g = GUESTS.find(x => x.name === name); if (!g) return;
+  const stays = RES.filter(r => r.guest === name);
+  $("#drawer").innerHTML = `
+    <button class="icon-btn" id="drawerClose" style="margin-left:auto">✕</button>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:14px"><div class="avt" style="background:${avColor(g.name)};width:52px;height:52px;font-size:17px">${initials(g.name)}</div>
+    <div><h2 style="margin:0">${esc(g.name)}</h2><div class="tier ${tierCls(g.tier)}">${g.tier} member</div></div></div>
+    <div style="margin-top:18px">
+    <div class="kv"><span>Email</span><b>${esc(g.email)}</b></div>
+    <div class="kv"><span>Country</span><b>${esc(g.country)}</b></div>
+    <div class="kv"><span>Total stays</span><b>${g.stays}</b></div>
+    <div class="kv"><span>Lifetime spend</span><b>${fmt$(g.spend)}</b></div>
+    <div class="kv"><span>Last stay</span><b>${g.last}</b></div></div>
+    <h3 style="margin:20px 0 8px;font-size:15px">Reservations on file</h3>
+    ${stays.length ? stays.map(r => `<div class="arr-row"><div class="meta"><b>${r.ref}</b><small>Room ${r.room} · ${fmtDate(r.in)} → ${fmtDate(r.out)} · ${fmt$(r.rate * nights(r.in, r.out))}</small></div><span class="pill ${ST_PILL[r.status]}">${r.status}</span></div>`).join("") : `<p style="color:var(--mut);font-size:13px">No reservations on file yet.</p>`}
+    <button class="btn btn-pri" id="drawerBook" style="width:100%;justify-content:center;margin-top:18px">+ New reservation for ${esc(g.name.split(" ")[0])}</button>`;
+  $("#overlay").classList.add("open"); $("#drawer").classList.add("open");
+  $("#drawerClose").onclick = closeDrawer;
+  $("#drawerBook").onclick = () => { closeDrawer(); $("#nrGuest").value = g.name; $("#nrEmail").value = g.email; openResModal(); };
+}
+$("#btnNewGuest").onclick = () => { $("#guestModal").classList.add("open"); $("#overlay").classList.add("open"); };
+$("#guestModalClose").onclick = () => { $("#guestModal").classList.remove("open"); $("#overlay").classList.remove("open"); };
+$("#ngSave").onclick = () => {
+  const name = $("#ngName").value.trim(), email = $("#ngEmail").value.trim();
+  if (name.length < 3) { $("#ngErr").textContent = "Please enter the guest's full name."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#ngErr").textContent = "Please enter a valid email address."; return; }
+  GUESTS.push({ name, tier: $("#ngTier").value, stays: 0, spend: 0, country: $("#ngCountry").value.trim() || "—", email, last: "—" });
+  $("#guestModal").classList.remove("open"); $("#overlay").classList.remove("open");
+  renderGuests(); toast(`${name} added to the directory`);
+};
+
+/* ================= REVENUE ================= */
+const REV_WEEKS = [38200, 41400, 39800, 44100, 42600, 46900, 45200, 48800, 47100, 50300, 51900, 48600];
+const OCC_WEEKS = [71, 74, 69, 78, 76, 82, 79, 85, 83, 88, 86, 81];
+let revMode = "rev";
+function renderRev() {
+  const data = revMode === "rev" ? REV_WEEKS : OCC_WEEKS;
+  const max = Math.max(...data);
+  $("#revBars").innerHTML = data.map((v, i) => {
+    const proj = i >= 8;
+    return `<div class="col"><div class="v num">${revMode === "rev" ? "$" + (v / 1000).toFixed(1) + "k" : v + "%"}</div>
+    <div class="b" data-revbar="${i}" style="height:${Math.round(v / max * 100)}%;background:${proj ? "linear-gradient(180deg,rgba(217,164,65,.35),rgba(217,164,65,.08))" : "linear-gradient(180deg,#D9A441,rgba(217,164,65,.25))"}"></div>
+    <div class="d">W${i + 1}</div></div>`;
+  }).join("");
+  $$("#revBars .b").forEach(b => {
+    const i = +b.dataset.revbar, v = data[i];
+    bindTip(b, () => revMode === "rev"
+      ? `<b>Week ${i + 1} · ${fmt$(v)}</b><small>${i >= 8 ? "Projected revenue" : "Booked revenue"}</small>`
+      : `<b>Week ${i + 1} · ${v}% occupancy</b><small>${i >= 8 ? "Projected" : "Booked"}</small>`);
+  });
+  // channel donut
+  const CH = [["Direct", 38, "#D9A441"], ["Booking.com", 27, "#2DD4BF"], ["Expedia", 18, "#38BDF8"], ["Airbnb", 10, "#8B5CF6"], ["Phone", 7, "#F59E0B"]];
+  const C = 2 * Math.PI * 80; let off = 0;
+  $("#chanDonut").innerHTML = `<circle cx="100" cy="100" r="80" fill="none" stroke="rgba(128,128,128,.15)" stroke-width="26"/>` +
+    CH.map(([n, p, c]) => { const len = C * p / 100; const s = `<circle cx="100" cy="100" r="80" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${(len - 2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 100 100)" data-chan="${n}" style="cursor:pointer;transition:opacity .15s"/>`; off += len; return s; }).join("") +
+    `<text x="100" y="96" text-anchor="middle" style="font:700 22px Inter,sans-serif;fill:var(--txt)" pointer-events="none">$486k</text><text x="100" y="114" text-anchor="middle" style="font:500 10px Inter,sans-serif;fill:var(--mut)" pointer-events="none">DECEMBER</text>`;
+  $$("#chanDonut circle[data-chan]").forEach(c => {
+    const [n, p, col] = CH.find(x => x[0] === c.dataset.chan);
+    bindTip(c, () => `<b>${n} · ${p}%</b><small>${fmt$(486200 * p / 100)} of December revenue</small>`);
+    c.addEventListener("mouseenter", () => $$("#chanDonut circle[data-chan]").forEach(x => x.style.opacity = x === c ? 1 : .35));
+    c.addEventListener("mouseleave", () => $$("#chanDonut circle[data-chan]").forEach(x => x.style.opacity = 1));
+  });
+  $("#chanLegend").innerHTML = CH.map(([n, p, c]) => `<span style="display:flex;justify-content:space-between;gap:14px"><span><i style="background:${c};width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:7px"></i>${n}</span><b class="num">${p}% · ${fmt$(486200 * p / 100)}</b></span>`).join("");
+  // ADR by channel
+  const ADR = [["Direct", 238, "#D9A441"], ["Booking.com", 214, "#2DD4BF"], ["Expedia", 198, "#38BDF8"], ["Airbnb", 186, "#8B5CF6"], ["Phone", 172, "#F59E0B"]];
+  const maxAdr = 260;
+  $("#adrBars").innerHTML = ADR.map(([n, v, c]) => `
+    <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${n}</span><b class="num">${fmt$(v)}</b></div>
+    <div class="bar-track" style="height:10px"><div class="bar-fill" data-adr="${n}|${v}" style="width:${Math.round(v / maxAdr * 100)}%;background:${c}"></div></div></div>`).join("");
+  $$("#adrBars .bar-fill").forEach(b => { const [n, v] = b.dataset.adr.split("|"); bindTip(b, () => `<b>${n} · ${fmt$(+v)} ADR</b><small>Average daily rate, December</small>`); });
+  // booking pace heatmap: 7 days x 4 dayparts
+  const DAYS = ["Mon 24", "Tue 25", "Wed 26", "Thu 27", "Fri 28", "Sat 29", "Sun 30"];
+  const PARTS = ["Morning", "Midday", "Afternoon", "Evening"];
+  const PACE = [[2, 5, 7, 4], [3, 6, 8, 5], [1, 4, 6, 3], [4, 7, 9, 6], [3, 5, 8, 7], [5, 8, 9, 8], [2, 4, 5, 6]];
+  $("#paceHeat").innerHTML = PACE.map((row, d) => row.map((v, p) => {
+    const a = 0.12 + v / 9 * 0.88;
+    return `<div class="cell" data-pace="${d}|${p}|${v}" style="background:rgba(217,164,65,${a.toFixed(2)})"></div>`;
+  }).join("")).join("");
+  $$("#paceHeat .cell").forEach(c => { const [d, p, v] = c.dataset.pace.split("|"); bindTip(c, () => `<b>${DAYS[+d]} Nov · ${PARTS[+p]}</b><small>${v} new bookings</small>`); });
+  // MoM
+  const MOM = [["Occupancy", "68%", "74%", "+6 pts"], ["ADR", "$232", "$247", "+6.5%"], ["RevPAR", "$158", "$183", "+15.8%"], ["Revenue", "$412,400", "$486,200", "+17.9%"]];
+  $("#momTable").innerHTML = MOM.map(([m, a, b, c]) => `<tr style="cursor:default"><td>${m}</td><td class="num">${a}</td><td class="num"><b>${b}</b></td><td style="color:var(--ok);font-weight:600">${c}</td></tr>`).join("");
+}
+
+/* ================= SETTINGS ================= */
+function renderSettings() {
+  $("#setList").innerHTML = SETTINGS.map(s => `
+    <div class="set-row"><div class="meta"><b>${s.label}</b><small>${s.sub}</small></div>
+    <label class="switch"><input type="checkbox" data-set="${s.k}" ${s.on ? "checked" : ""}><i></i></label></div>`).join("");
+}
+$("#btnSaveHotel").onclick = () => {
+  const name = $("#setName").value.trim() || "Maison Lumière";
+  $$(".brand b")[0].textContent = name;
+  toast("Hotel profile saved");
+};
+
+/* ================= NAV / PALETTE / THEME ================= */
+const TITLES = {
+  overview: ["Good morning, Maison Lumière", ""],
+  frontdesk: ["Front Desk", "Today's arrivals, departures and in-house guests"],
+  reservations: ["Reservations", "Every booking, searchable and sortable"],
+  rack: ["Room Rack", "Fourteen days at a glance"],
+  rooms: ["Rooms & Housekeeping", "Turnover, inspections and maintenance"],
+  guests: ["Guests", "The people who make the house"],
+  revenue: ["Revenue", "Forecast, channels and booking pace"],
+  settings: ["Settings", "Hotel profile and operations"],
+};
+function goView(v) {
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "view-" + v));
+  $$("[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === v));
+  $("#viewTitle").textContent = TITLES[v][0];
+  if (TITLES[v][1]) $("#viewSub").textContent = TITLES[v][1];
+  else renderKpis();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$$("[data-nav]").forEach(b => b.addEventListener("click", () => goView(b.dataset.nav)));
+$$("[data-goto]").forEach(b => b.addEventListener("click", () => goView(b.dataset.goto)));
+$("#themeBtn").onclick = () => {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+  toast(html.dataset.theme === "dark" ? "Dark theme — the house at night" : "Light theme — the house by day");
+};
+function openPalette() { $("#palette").classList.add("open"); $("#palInput").value = ""; renderPal(""); setTimeout(() => $("#palInput").focus(), 50); }
+function closePalette() { $("#palette").classList.remove("open"); }
+$("#openPalette").onclick = openPalette;
+$("#palInput").addEventListener("input", e => renderPal(e.target.value));
+function renderPal(q) {
+  q = (q || "").toLowerCase();
+  const items = [];
+  Object.keys(TITLES).forEach(v => items.push({ label: TITLES[v][0], sub: "Go to view", act: () => goView(v) }));
+  GUESTS.forEach(g => items.push({ label: g.name, sub: g.tier + " · " + g.country, act: () => { goView("guests"); openGuestDrawer(g.name); } }));
+  ROOMS.forEach(r => items.push({ label: "Room " + r.n + " — " + r.type, sub: "Floor " + r.floor + " · " + (HK[r.n] || ""), act: () => { goView("rooms"); } }));
+  const list = items.filter(i => !q || i.label.toLowerCase().includes(q)).slice(0, 9);
+  $("#palList").innerHTML = list.map((i, idx) => `<button class="pal-it ${idx === 0 ? "sel" : ""}" data-pal="${idx}">${esc(i.label)}<small>${esc(i.sub)}</small></button>`).join("") || `<div class="empty">No match for “${esc(q)}”.</div>`;
+  $$("#palList .pal-it").forEach(b => b.onclick = () => { closePalette(); list[+b.dataset.pal].act(); });
+}
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").classList.contains("open") ? closePalette() : openPalette(); }
+  if (e.key === "Escape") { closePalette(); closeResModal(); $("#guestModal").classList.remove("open"); closeDrawer(); }
+  if ($("#palette").classList.contains("open") && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+    e.preventDefault();
+    const its = $$("#palList .pal-it"); if (!its.length) return;
+    let i = its.findIndex(x => x.classList.contains("sel"));
+    its.forEach(x => x.classList.remove("sel"));
+    i = e.key === "ArrowDown" ? (i + 1) % its.length : (i - 1 + its.length) % its.length;
+    its[i].classList.add("sel"); its[i].scrollIntoView({ block: "nearest" });
+  }
+  if ($("#palette").classList.contains("open") && e.key === "Enter") {
+    const sel = $("#palList .pal-it.sel"); if (sel) sel.click();
+  }
+});
+
+/* ================= global click delegation ================= */
+document.addEventListener("click", e => {
+  const ci = e.target.closest("[data-checkin]");
+  if (ci) { doCheckin(ci.dataset.checkin); closeDrawer(); return; }
+  const co = e.target.closest("[data-checkout]");
+  if (co) { doCheckout(co.dataset.checkout); closeDrawer(); return; }
+  const cx = e.target.closest("[data-cancel]");
+  if (cx) {
+    const r = RES.find(x => x.ref === cx.dataset.cancel); if (!r) return;
+    r.status = "Cancelled"; computeHK();
+    pushFeed(`Reservation <b>${r.ref}</b> cancelled — ${esc(r.guest)}, Room ${r.room} released`);
+    toast(`Reservation ${r.ref} cancelled`); closeDrawer(); renderAll(); return;
+  }
+  const op = e.target.closest("[data-open-res]");
+  if (op) { openResDrawer(op.dataset.openRes); return; }
+  const g = e.target.closest("[data-guest]");
+  if (g) { openGuestDrawer(g.dataset.guest); return; }
+});
+document.addEventListener("change", e => {
+  const hk = e.target.closest("[data-hk-room]");
+  if (hk) {
+    HK[+hk.dataset.hkRoom] = hk.value;
+    pushFeed(`Room ${hk.dataset.hkRoom} marked <b>${hk.value}</b>`);
+    toast(`Room ${hk.dataset.hkRoom} → ${hk.value}`);
+    renderAll(); return;
+  }
+  const tk = e.target.closest("[data-task]");
+  if (tk) {
+    const t = TASKS.find(x => x.id === +tk.dataset.task); t.done = tk.checked;
+    renderHK(); toast(t.done ? "Task done — nice work" : "Task reopened"); return;
+  }
+  const st = e.target.closest("[data-set]");
+  if (st) {
+    const s = SETTINGS.find(x => x.k === st.dataset.set); s.on = st.checked;
+    toast(`${s.label} ${s.on ? "on" : "off"}`); return;
+  }
+});
+$("#occRange").addEventListener("click", e => { const t = e.target.closest(".tab"); if (!t) return; $$("#occRange .tab").forEach(x => x.classList.remove("on")); t.classList.add("on"); renderOcc(); });
+$("#revRange").addEventListener("click", e => { const t = e.target.closest(".tab"); if (!t) return; $$("#revRange .tab").forEach(x => x.classList.remove("on")); t.classList.add("on"); revMode = t.dataset.r; renderRev(); });
+$("#fdTabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (!t) return; $$("#fdTabs .tab").forEach(x => x.classList.remove("on")); t.classList.add("on"); fdTab = t.dataset.t; renderFrontDesk(); });
+$("#hkFilter").addEventListener("click", e => { const t = e.target.closest(".tab"); if (!t) return; $$("#hkFilter .tab").forEach(x => x.classList.remove("on")); t.classList.add("on"); hkFilter = t.dataset.hk; renderHK(); });
+$("#hkRefresh").onclick = () => {
+  const dirty = ROOMS.filter(r => HK[r.n] === "Dirty");
+  if (dirty.length) { HK[dirty[0].n] = "Clean"; pushFeed(`Room ${dirty[0].n} cleaned and ready for check-in`); toast(`Room ${dirty[0].n} cleaned — ready for check-in`); }
+  else toast("All turnover is done — nothing to refresh");
+  renderAll();
+};
+["qRes", "fStatus", "fChannel", "sortRes"].forEach(id => $("#" + id).addEventListener("input", renderResTable));
+$("#resClear").onclick = () => { $("#qRes").value = ""; $("#fStatus").value = ""; $("#fChannel").value = ""; renderResTable(); };
+["qGuest", "fTier"].forEach(id => $("#" + id).addEventListener("input", renderGuests));
+
+/* clock */
+function tickClock() {
+  const now = new Date();
+  const s = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  $("#clock").textContent = s; $("#snapTime").textContent = s;
+}
+setInterval(tickClock, 20000); tickClock();
+
+/* ================= render all + init ================= */
+function renderAll() {
+  renderKpis(); renderOcc(); renderArrivals(); renderFeed();
+  renderFrontDesk(); renderResTable(); renderRack(); renderHK(); renderGuests(); renderRev();
+}
+computeHK();
+renderAll();
+animateCounts($("#revKpis"));
+</script>
+</body>
+</html>
